@@ -148,7 +148,7 @@ export function HighlightsCarousel({
           setIsFocused(false);
         }
       }}
-      className="relative w-full min-[950px]:min-h-[calc(100svh-73px)] flex flex-col overflow-hidden touch-pan-y border-b border-[#d6a64a]/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#B8872E]"
+      className="relative w-full min-h-[calc(100svh-122px-env(safe-area-inset-bottom))] min-[950px]:min-h-[calc(100svh-73px)] flex flex-col overflow-hidden touch-pan-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#B8872E]"
     >
       {/* Smooth crossfading background layers per slide */}
       {slides.map((slide, idx) => (
@@ -163,12 +163,16 @@ export function HighlightsCarousel({
         />
       ))}
 
-      {/* Grid stack: all slides occupy [grid-area:1/1] to prevent layout height jumps */}
+      {/* Grid stack: on desktop all slides occupy [grid-area:1/1] to prevent layout height jumps; on mobile inactive slides are out of flow so each slide uses its own height */}
       <div className="relative z-10 grid w-full flex-1" aria-live="polite">
         {slides.map((slide, idx) => {
           const isActive = idx === activeIndex;
           const inactiveTranslate =
             direction === "next" ? "-translate-x-4" : "translate-x-4";
+
+          const positioningClasses = isActive
+            ? "relative"
+            : "absolute inset-x-0 top-0 min-[950px]:relative min-[950px]:inset-auto";
 
           const motionClasses = prefersReducedMotion
             ? isActive
@@ -185,7 +189,7 @@ export function HighlightsCarousel({
               aria-roledescription="slide"
               aria-label={`${idx + 1} de ${totalSlides} — ${slide.ariaLabel}`}
               aria-hidden={!isActive}
-              className={`[grid-area:1/1] w-full ${motionClasses}`}
+              className={`[grid-area:1/1] w-full ${positioningClasses} ${motionClasses}`}
             >
               <SlideRenderer
                 slide={slide}

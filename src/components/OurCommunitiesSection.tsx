@@ -33,7 +33,7 @@ export function OurCommunitiesSection() {
     communities?.filter((c) => c.id !== matriz?.id).slice(0, 4) || [];
 
   return (
-    <section className="bg-[#fbf6ee] py-16 md:py-24 border-t border-[#e8dfd1]/60">
+    <section className="bg-[#fbf6ee] py-16 md:py-24">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header (Centered) */}
         <div className="text-center max-w-3xl mx-auto mb-14">
