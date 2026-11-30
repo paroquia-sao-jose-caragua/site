@@ -232,7 +232,7 @@ function MarianFeastSlideContent({
 
           {/* Mobile / Tablet: Standardized 3/2 framed image right below description */}
           <div
-            className={`lg:hidden relative aspect-[3/2] w-full overflow-hidden rounded-3xl border border-[#D6A64A]/45 bg-gradient-to-b from-[#f6ecdb] via-[#fbf5eb] to-[#f1e4ce] shadow-md mb-6 ${imageAnimClass}`}
+            className={`lg:hidden relative aspect-[3/2] w-full overflow-hidden rounded-3xl border border-[#D6A64A]/45 bg-gradient-to-b from-[#e4eef8] via-[#f1f6fc] to-[#e7f0f9] shadow-md mb-6 ${imageAnimClass}`}
           >
             <Image
               src={slide.image.src}
@@ -244,7 +244,7 @@ function MarianFeastSlideContent({
           </div>
 
           {/* 4. Bloco de datas */}
-          <div className="relative z-20 w-full max-w-lg rounded-2xl border border-[#D6A64A]/45 bg-[#fbf5eb]/95 shadow-xs px-5 py-4 mb-6">
+          <div className="relative z-20 w-full max-w-lg rounded-2xl border border-[#D6A64A]/45 bg-white/80 shadow-xs px-5 py-4 mb-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 text-left">
               {slide.scheduleDates.map((item) => (
                 <div

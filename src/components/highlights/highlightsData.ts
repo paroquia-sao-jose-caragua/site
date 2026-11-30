@@ -1,6 +1,8 @@
 import type { HighlightSlideConfig } from "./types";
 
 const LIGHT_PARISH_BACKGROUND = "bg-[#fbf6ee]";
+const MARIAN_LIGHT_BLUE_BACKGROUND =
+  "bg-gradient-to-b from-[#eaf2fa] via-[#f0f5fb] via-80% to-[#fbf6ee]";
 
 export const HIGHLIGHTS_SLIDES: HighlightSlideConfig[] = [
   {
@@ -35,7 +37,7 @@ export const HIGHLIGHTS_SLIDES: HighlightSlideConfig[] = [
     id: "festa-nossa-senhora-das-gracas",
     layout: "marian-feast",
     ariaLabel: "Destaque: Tríduo e Festa de Nossa Senhora das Graças",
-    backgroundClass: LIGHT_PARISH_BACKGROUND,
+    backgroundClass: MARIAN_LIGHT_BLUE_BACKGROUND,
     eyebrow: "FESTA EM HONRA À",
     title: "Nossa Senhora das Graças",
     description:
