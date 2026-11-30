@@ -1,8 +1,8 @@
 import type { HighlightSlideConfig } from "./types";
 
 const LIGHT_PARISH_BACKGROUND = "bg-[#fbf6ee]";
-const MARIAN_LIGHT_BLUE_BACKGROUND =
-  "bg-gradient-to-b from-[#eaf2fa] via-[#f0f5fb] via-80% to-[#fbf6ee]";
+// const MARIAN_LIGHT_BLUE_BACKGROUND =
+//   "bg-gradient-to-b from-[#eaf2fa] via-[#f0f5fb] via-80% to-[#fbf6ee]";
 
 export const HIGHLIGHTS_SLIDES: HighlightSlideConfig[] = [
   {
@@ -33,29 +33,30 @@ export const HIGHLIGHTS_SLIDES: HighlightSlideConfig[] = [
       },
     },
   },
-  {
-    id: "festa-nossa-senhora-das-gracas",
-    layout: "marian-feast",
-    ariaLabel: "Destaque: Tríduo e Festa de Nossa Senhora das Graças",
-    backgroundClass: MARIAN_LIGHT_BLUE_BACKGROUND,
-    eyebrow: "FESTA EM HONRA À",
-    title: "Nossa Senhora das Graças",
-    description:
-      "Copadroeira da Matriz São José, Nossa Senhora das Graças ocupa um lugar especial na fé e na devoção de nossa comunidade. Celebremos juntos este tempo de oração, gratidão e amor à Mãe da Graça.",
-    mobileDescription:
-      "Celebremos juntos a copadroeira da Matriz São José em oração e gratidão.",
-    scheduleDates: [
-      { label: "Tríduo", dates: "24 a 26 de novembro" },
-      { label: "Festa Social", dates: "27 a 29 de novembro" },
-    ],
-    invocation: "Maria, Mãe da Divina Graça, rogai por nós!",
-    cta: {
-      label: "Confira a Programação",
-      href: "/agenda",
-    },
-    image: {
-      src: "/destaques/nossa-senhora-das-gracas/nossa-senhora-das-gracas-retrato.png",
-      alt: "Imagem de Nossa Senhora das Graças com coroa de doze estrelas douradas",
-    },
-  },
+  // Destaque encerrado (mantido comentado para reaproveitamento futuro do layout marian-feast)
+  // {
+  //   id: "festa-nossa-senhora-das-gracas",
+  //   layout: "marian-feast",
+  //   ariaLabel: "Destaque: Tríduo e Festa de Nossa Senhora das Graças",
+  //   backgroundClass: MARIAN_LIGHT_BLUE_BACKGROUND,
+  //   eyebrow: "FESTA EM HONRA À",
+  //   title: "Nossa Senhora das Graças",
+  //   description:
+  //     "Copadroeira da Matriz São José, Nossa Senhora das Graças ocupa um lugar especial na fé e na devoção de nossa comunidade. Celebremos juntos este tempo de oração, gratidão e amor à Mãe da Graça.",
+  //   mobileDescription:
+  //     "Celebremos juntos a copadroeira da Matriz São José em oração e gratidão.",
+  //   scheduleDates: [
+  //     { label: "Tríduo", dates: "24 a 26 de novembro" },
+  //     { label: "Festa Social", dates: "27 a 29 de novembro" },
+  //   ],
+  //   invocation: "Maria, Mãe da Divina Graça, rogai por nós!",
+  //   cta: {
+  //     label: "Confira a Programação",
+  //     href: "/agenda",
+  //   },
+  //   image: {
+  //     src: "/destaques/nossa-senhora-das-gracas/nossa-senhora-das-gracas-retrato.png",
+  //     alt: "Imagem de Nossa Senhora das Graças com coroa de doze estrelas douradas",
+  //   },
+  // },
 ];
