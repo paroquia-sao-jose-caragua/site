@@ -30,7 +30,7 @@ function AdventSlideContent({
 
   return (
     <div className="relative w-full h-full flex items-center pt-6 pb-11 sm:py-8 md:py-12">
-      {/* Decorative 4-corner pine & gold frame backgrounds */}
+      {/* Decorative top-corner pine & gold frame backgrounds */}
       <div
         aria-hidden="true"
         className="pointer-events-none select-none absolute top-0 left-0 w-32 sm:w-48 md:w-64 lg:w-80 xl:w-96 aspect-[520/512] opacity-85"
@@ -54,32 +54,6 @@ function AdventSlideContent({
           fill
           sizes="(max-width: 640px) 128px, (max-width: 1024px) 256px, 384px"
           className="object-contain object-right-top"
-        />
-      </div>
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none select-none absolute bottom-0 left-0 w-28 sm:w-44 md:w-56 lg:w-72 xl:w-84 aspect-[520/512] opacity-80"
-      >
-        <Image
-          src={slide.images.corners.bottomLeft}
-          alt=""
-          fill
-          sizes="(max-width: 640px) 112px, (max-width: 1024px) 224px, 336px"
-          className="object-contain object-left-bottom"
-        />
-      </div>
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none select-none absolute bottom-0 right-0 w-28 sm:w-44 md:w-56 lg:w-72 xl:w-84 aspect-[520/512] opacity-80"
-      >
-        <Image
-          src={slide.images.corners.bottomRight}
-          alt=""
-          fill
-          sizes="(max-width: 640px) 112px, (max-width: 1024px) 224px, 336px"
-          className="object-contain object-right-bottom"
         />
       </div>
 
