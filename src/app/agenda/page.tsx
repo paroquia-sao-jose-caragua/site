@@ -4,18 +4,15 @@ import { Suspense, useMemo, useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
   Calendar,
-  CalendarDays,
-  ChevronDown,
-  ChevronLeft,
+  Check,
   ChevronRight,
   Clock,
-  Info,
+  Filter,
   MapPin,
   Sparkles,
   X,
 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import Link from "next/link";
 import { listCalendarSchedules } from "@/lib/api/calendar/list";
 import type {
   CalendarSchedule,
@@ -24,7 +21,12 @@ import type {
 } from "@/entities/CalendarSchedule";
 import type { Community } from "@/entities/Community";
 import { ScheduleModal } from "@/components/ScheduleModal";
-import { AgendaMobileCalendar } from "@/components/agenda/AgendaMobileCalendar";
+import { AgendaDateStrip } from "@/components/agenda/AgendaDateStrip";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { useCommunities } from "@/lib/api/communities/use-communities";
 import dayjs from "dayjs";
 
@@ -52,32 +54,6 @@ const MONTHS_PT = [
   "Novembro",
   "Dezembro",
 ];
-
-function getVisibleMonths() {
-  const today = new Date();
-  const currentMonth = today.getMonth() + 1;
-  const currentYear = today.getFullYear();
-
-  return Array.from({ length: 5 }, (_, index) => {
-    const rawMonth = currentMonth + index;
-    const month = ((rawMonth - 1) % 12) + 1;
-    const year = rawMonth > 12 ? currentYear + 1 : currentYear;
-
-    return {
-      value: month,
-      year,
-      label: MONTHS_PT[month - 1],
-    };
-  });
-}
-
-function getDaysInMonth(year: number, month: number) {
-  return new Date(year, month, 0).getDate();
-}
-
-function getFirstDayOfMonth(year: number, month: number) {
-  return new Date(year, month - 1, 1).getDay();
-}
 
 function parseDate(str: string) {
   const [y, m, d] = str.split("-").map(Number);
@@ -230,138 +206,6 @@ function mapCalendarToAgendaEvents(calendar: CalendarSchedule[]) {
   });
 }
 
-interface MiniCalendarProps {
-  year: number;
-  month: number;
-  selectedDate: string | null;
-  eventDates: Set<string>;
-  preceptDates?: Set<string>;
-  onSelect: (date: string) => void;
-  onMonthChange?: (year: number, month: number) => void;
-}
-
-function MiniCalendar({
-  year,
-  month,
-  selectedDate,
-  eventDates,
-  preceptDates,
-  onSelect,
-  onMonthChange,
-}: MiniCalendarProps) {
-  const [calYear, setCalYear] = useState(year);
-  const [calMonth, setCalMonth] = useState(month);
-
-  useEffect(() => {
-    setCalYear(year);
-    setCalMonth(month);
-  }, [year, month]);
-
-  const daysInMonth = getDaysInMonth(calYear, calMonth);
-  const firstDay = getFirstDayOfMonth(calYear, calMonth);
-  const today = new Date();
-
-  const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
-
-  const prevMonth = () => {
-    let nextY = calYear;
-    let nextM = calMonth - 1;
-    if (calMonth === 1) {
-      nextM = 12;
-      nextY = calYear - 1;
-    }
-    setCalMonth(nextM);
-    setCalYear(nextY);
-    onMonthChange?.(nextY, nextM);
-  };
-  const nextMonth = () => {
-    let nextY = calYear;
-    let nextM = calMonth + 1;
-    if (calMonth === 12) {
-      nextM = 1;
-      nextY = calYear + 1;
-    }
-    setCalMonth(nextM);
-    setCalYear(nextY);
-    onMonthChange?.(nextY, nextM);
-  };
-
-  const cells: (number | null)[] = [];
-  for (let i = 0; i < firstDay; i++) cells.push(null);
-  for (let d = 1; d <= daysInMonth; d++) cells.push(d);
-
-  return (
-    <div className="bg-[#fbf5eb] border border-[#D6A64A]/40 rounded-2xl p-4 sm:p-5 shadow-sm">
-      <div className="flex items-center justify-between mb-3.5">
-        <button
-          type="button"
-          onClick={prevMonth}
-          className="p-1.5 rounded-lg hover:bg-[#ECD6BD]/40 transition-colors text-[#18351E] cursor-pointer"
-        >
-          <ChevronLeft size={18} />
-        </button>
-        <span
-          className="text-sm sm:text-base text-[#18351E] font-bold tracking-tight"
-        >
-          {MONTHS_PT[calMonth - 1]} {calYear}
-        </span>
-        <button
-          type="button"
-          onClick={nextMonth}
-          className="p-1.5 rounded-lg hover:bg-[#ECD6BD]/40 transition-colors text-[#18351E] cursor-pointer"
-        >
-          <ChevronRight size={18} />
-        </button>
-      </div>
-
-      <div className="grid grid-cols-7 mb-2">
-        {WEEKDAYS.map((d) => (
-          <div
-            key={d}
-            className="text-center text-sm text-[#5A463B] font-bold py-1.5 uppercase tracking-wider"
-          >
-            {d}
-          </div>
-        ))}
-      </div>
-
-      <div className="grid grid-cols-7 gap-y-1 sm:gap-y-1.5">
-        {cells.map((day, i) => {
-          if (!day) return <div key={`e-${i}`} />;
-          const dateStr = `${calYear}-${String(calMonth).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-          const isSelected = selectedDate === dateStr;
-          const isToday = dateStr === todayStr;
-          const hasEvent = eventDates.has(dateStr);
-          const hasPrecept = preceptDates?.has(dateStr);
-
-          return (
-            <button
-              key={dateStr}
-              type="button"
-              onClick={() => onSelect(isSelected ? "" : dateStr)}
-              className={[
-                "relative flex flex-col items-center justify-center h-9 sm:h-10 w-full rounded-xl text-sm transition-all cursor-pointer font-medium",
-                isSelected
-                  ? "bg-[#18351E] text-[#ffe7c2] font-bold shadow-2xs"
-                  : isToday
-                    ? "bg-[#ECD6BD]/50 text-[#18351E] font-semibold"
-                    : hasPrecept
-                      ? "text-[#18351E] font-bold bg-[#f3ece0]/60 hover:bg-[#ECD6BD]/40"
-                      : "text-[#2b2b2b] hover:bg-[#ECD6BD]/30",
-              ].join(" ")}
-            >
-              {day}
-              {hasEvent && !isSelected && (
-                <span className="absolute bottom-1 sm:bottom-1.5 left-1/2 -translate-x-1/2 size-1.5 rounded-full bg-[#B8872E]" />
-              )}
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
 interface AgendaEvent {
   id: string;
   name: string;
@@ -444,22 +288,6 @@ function EventCard({ event }: EventCardProps) {
                   <span>Solenidade</span>
                 </span>
               )}
-
-              {/* Devotional Badge */}
-              {event.massType === "devotional" && (
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#B8872E]/15 text-[#14201d] border border-[#D6A64A]/40">
-                  <Sparkles className="w-3 h-3 text-[#14201d]" />
-                  <span>Devocional</span>
-                </span>
-              )}
-
-              {/* Event Type Badge if not mass */}
-              {!isMass && event.eventType && (
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#eef5fc] text-[#1e588f] border border-[#1e588f]/30">
-                  <CalendarDays className="w-3 h-3 text-[#1e588f]" />
-                  <span>{getEventTypeLabel(event.eventType)}</span>
-                </span>
-              )}
             </div>
 
             {/* Community Avatar / Cover */}
@@ -502,21 +330,21 @@ function EventCard({ event }: EventCardProps) {
           </div>
         </div>
 
-        {/* Card Footer: Location & Ver Detalhes (Visualização Pública, sem formato de botão) */}
-        <div className="mt-4 pt-3.5 border-t border-[#D6A64A]/20 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-1.5 text-sm text-[#5A463B]">
+        {/* Card Footer: Location & discreet arrow */}
+        <div className="mt-4 pt-3.5 border-t border-[#D6A64A]/20 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-1.5 text-sm text-[#5A463B] min-w-0">
             <MapPin className="w-3.5 h-3.5 text-[#B8872E] shrink-0" />
-            <span className="font-medium text-[#5A463B] group-hover:text-[#18351E] transition-colors truncate max-w-[220px] sm:max-w-[340px]">
+            <span className="font-medium text-[#5A463B] group-hover:text-[#18351E] transition-colors truncate">
               {event.customLocation
                 ? event.customLocation
                 : `${event.community.type === "parish_church" ? "Paróquia Matriz " : "Capela "} ${communityName}`}
             </span>
           </div>
 
-          <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#18351E] group-hover:text-[#B8872E] transition-all shrink-0">
-            <span>Ver detalhes</span>
-            <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-          </span>
+          <ChevronRight
+            aria-hidden="true"
+            className="w-4 h-4 text-[#B8872E]/70 group-hover:text-[#18351E] transition-all group-hover:translate-x-0.5 shrink-0"
+          />
         </div>
       </div>
 
@@ -542,16 +370,13 @@ function AgendaPageContent() {
   const nextYear = nextMonthDate.year();
 
   const searchParams = useSearchParams();
-
-  const visibleMonths = useMemo(() => getVisibleMonths(), []);
   const { communities } = useCommunities();
 
-  const initialMonthObj = visibleMonths.find((m) => m.value === currentMonth) ?? visibleMonths[0];
-
-  const [selectedMonth, setSelectedMonth] = useState(initialMonthObj.value);
-  const [selectedYear, setSelectedYear] = useState(initialMonthObj.year);
+  const [selectedMonth, setSelectedMonth] = useState(currentMonth);
+  const [selectedYear, setSelectedYear] = useState(currentYear);
   const [selectedCommunityId, setSelectedCommunityId] = useState("all");
   const [selectedDate, setSelectedDate] = useState<string>("");
+  const [openCommunityFilter, setOpenCommunityFilter] = useState(false);
 
   const selectedCommunity = useMemo(() => {
     if (selectedCommunityId === "all") return undefined;
@@ -710,17 +535,23 @@ function AgendaPageContent() {
 
   const eventDatesSet = useMemo(() => {
     const s = new Set<string>();
-    agendaEvents.forEach((e) => {
-      const d = parseDate(e.date);
-      if (
-        d.getMonth() + 1 === selectedMonth &&
-        d.getFullYear() === selectedYear
-      ) {
+    const combinedEvents = [
+      ...mapCalendarToAgendaEvents(currentData?.calendar ?? []),
+      ...mapCalendarToAgendaEvents(nextData?.calendar ?? []),
+    ];
+    combinedEvents.forEach((e) => {
+      if (matchesCommunityFilter(e, selectedCommunityId, communities)) {
         s.add(e.date);
       }
     });
     return s;
-  }, [agendaEvents, selectedMonth, selectedYear]);
+  }, [currentData?.calendar, nextData?.calendar, selectedCommunityId, communities]);
+
+  const nextAvailableDate = useMemo(() => {
+    if (!selectedDate) return null;
+    const sortedDates = Array.from(eventDatesSet).sort();
+    return sortedDates.find((d) => d > selectedDate) ?? null;
+  }, [eventDatesSet, selectedDate]);
 
   const clearFilters = () => {
     setSelectedDate("");
@@ -730,297 +561,291 @@ function AgendaPageContent() {
   const hasFilters = selectedDate !== "" || selectedCommunityId !== "all";
 
   return (
-    <main className="relative overflow-hidden bg-[#fbf6ee] min-h-screen py-8">
-      <div className="max-w-7xl mx-auto px-6 mb-32">
-        {/* Breadcrumb */}
-        <nav className="text-sm text-[#8c7b6c] mb-2 flex items-center gap-2 font-medium">
-          <Link href="/" className="hover:text-[#2d261e] transition-colors">
-            Início
-          </Link>
-          <span>&gt;</span>
-          <span className="text-[#2d261e]">Agenda Pastoral</span>
-        </nav>
+    <main className="relative overflow-x-clip bg-[#fbf6ee] min-h-screen pb-8">
+      <h1 className="sr-only">Programação da Paróquia</h1>
 
-        {/* Header Block: Title */}
-        <div className="mb-8 max-w-3xl">
-          <h1 className="text-3xl md:text-5xl font-serif font-bold text-[#18351E]">
-            Programação da Paróquia
-          </h1>
-          <p className="text-sm md:text-base text-[#6b5c4d] mt-2 leading-relaxed">
-            Acompanhe as celebrações, eventos pastorais e missas de todas as nossas comunidades.
-          </p>
-        </div>
+      {/* Unified Sticky Horizontal Date Strip (Mobile & Desktop), flush with SiteHeader */}
+      <AgendaDateStrip
+        year={selectedYear}
+        month={selectedMonth}
+        selectedDate={selectedDate}
+        eventDates={eventDatesSet}
+        preceptDates={preceptDatesSet}
+        onMonthChange={(y, m) => {
+          setSelectedYear(y);
+          setSelectedMonth(m);
+        }}
+        onSelectDate={(d) => {
+          setSelectedDate(d);
+          if (d) {
+            const parts = d.split("-").map(Number);
+            setSelectedYear(parts[0]);
+            setSelectedMonth(parts[1]);
+          }
+        }}
+        rightSlot={
+          <Popover
+            open={openCommunityFilter}
+            onOpenChange={setOpenCommunityFilter}
+          >
+            <PopoverTrigger asChild>
+              <button
+                type="button"
+                aria-label="Filtrar por comunidade"
+                title="Filtrar por comunidade"
+                className={[
+                  "relative inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
+                  selectedCommunityId !== "all"
+                    ? "bg-[#18351E] text-[#ffe7c2] shadow-2xs"
+                    : "text-[#5A463B] hover:text-[#18351E] hover:bg-[#ECD6BD]/40",
+                ].join(" ")}
+              >
+                <Filter className="w-3.5 h-3.5 shrink-0" />
+                <span className="hidden sm:inline max-w-[140px] truncate">
+                  {selectedCommunity ? selectedCommunity.name : "Comunidade"}
+                </span>
+                {selectedCommunityId !== "all" && (
+                  <span className="sm:hidden absolute -top-0.5 -right-0.5 size-2 rounded-full bg-[#D6A64A]" />
+                )}
+              </button>
+            </PopoverTrigger>
 
-        {/* Month Selector Bar & Discreet Community Select with separating border (Desktop only) */}
-        <div className="hidden lg:flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#D6A64A]/30 mb-8">
-          {/* Month buttons */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
-            {visibleMonths.map((m) => {
-              const isSelected = selectedMonth === m.value && selectedYear === m.year;
-              return (
+            <PopoverContent
+              align="end"
+              className="w-72 p-2 bg-[#fbf5eb] border border-[#D6A64A]/50 rounded-2xl shadow-lg"
+            >
+              <div className="px-2.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#5A463B]">
+                Filtrar por comunidade
+              </div>
+              <div className="mt-1 space-y-0.5 max-h-72 overflow-y-auto">
                 <button
-                  key={`${m.year}-${m.value}`}
                   type="button"
                   onClick={() => {
-                    setSelectedMonth(m.value);
-                    setSelectedYear(m.year);
-                    setSelectedDate("");
+                    setSelectedCommunityId("all");
+                    setOpenCommunityFilter(false);
                   }}
-                  className={`px-3.5 py-1.5 rounded-lg text-md transition-all duration-200 whitespace-nowrap cursor-pointer shrink-0 ${
-                    isSelected
-                      ? "bg-[#B8872E]/15 text-[#8c6218] font-semibold"
-                      : "text-[#32402A] font-medium hover:text-[#B8872E] hover:bg-[#B8872E]/8"
-                  }`}
+                  className={[
+                    "w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-sm text-left transition-colors cursor-pointer",
+                    selectedCommunityId === "all"
+                      ? "bg-[#18351E] text-[#ffe7c2] font-semibold"
+                      : "text-[#18351E] hover:bg-[#ECD6BD]/40",
+                  ].join(" ")}
                 >
-                  {m.label}
+                  <span>Todas as comunidades</span>
+                  {selectedCommunityId === "all" && (
+                    <Check className="w-4 h-4 text-[#D6A64A] shrink-0" />
+                  )}
                 </button>
-              );
-            })}
-          </div>
 
-          {/* Discreet Community Select */}
-          <div className="flex items-center gap-2 shrink-0">
-            <span className="text-sm font-semibold text-[#5A463B] uppercase tracking-wider hidden sm:inline">
-              Comunidade:
-            </span>
-            <div className="relative">
-              <select
-                value={selectedCommunityId}
-                onChange={(e) => setSelectedCommunityId(e.target.value)}
-                className="appearance-none bg-[#fbf5eb] border border-[#D6A64A]/50 text-[#18351E] text-sm sm:text-sm font-medium rounded-xl pl-3 pr-8 py-2 shadow-2xs focus:outline-none focus:ring-1 focus:ring-[#B8872E] hover:border-[#B8872E] transition-colors cursor-pointer"
-                aria-label="Filtrar por comunidade"
-              >
-                <option value="all">Todas as comunidades</option>
-                {communities.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.type === "parish_church" ? "Paróquia Matriz " : "Capela "}
-                    {c.name}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown className="w-4 h-4 text-[#B8872E] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            </div>
-          </div>
-        </div>
-
-        {/* Content Layout: Cards list (left on desktop) + Sidebar MiniCalendar (right on desktop, top on mobile) */}
-        <div className="flex flex-col lg:flex-row gap-8 items-start justify-between">
-          {/* Main Column: Active filters + Cards list (order-2 on mobile, lg:order-1 on desktop) */}
-          <div className="flex-1 min-w-0 w-full order-2 lg:order-1">
-            {/* Active filters bar */}
-            {hasFilters && (
-              <div className="flex items-center gap-2 mb-6 flex-wrap">
-                <span className="text-sm text-[#5A463B] font-semibold uppercase tracking-wider">
-                  Filtros ativos:
-                </span>
-                {selectedDate && (
-                  <span
-                    className="inline-flex items-center gap-1.5 bg-[#fbf5eb] border border-[#D6A64A]/50 text-[#18351E] text-sm px-3 py-1 rounded-xl shadow-2xs font-medium"
-                  >
-                    <Calendar size={12} className="text-[#B8872E]" />
-                    {formatDateLabel(selectedDate).split(",")[0] +
-                      ", " +
-                      parseDate(selectedDate).getDate() +
-                      " de " +
-                      MONTHS_PT[parseDate(selectedDate).getMonth()]}
-                    <button
-                      onClick={() => setSelectedDate("")}
-                      className="ml-1 text-zinc-400 hover:text-[#18351E] cursor-pointer"
-                    >
-                      <X size={12} />
-                    </button>
-                  </span>
-                )}
-                {selectedCommunity && (
-                  <span
-                    className="inline-flex items-center gap-1.5 bg-[#fbf5eb] border border-[#D6A64A]/50 text-[#18351E] text-sm px-3 py-1 rounded-xl shadow-2xs font-medium"
-                  >
-                    <MapPin size={12} className="text-[#B8872E]" />
-                    {selectedCommunity?.name}
-                    <button
-                      onClick={() => setSelectedCommunityId("all")}
-                      className="ml-1 text-zinc-400 hover:text-[#18351E] cursor-pointer"
-                    >
-                      <X size={12} />
-                    </button>
-                  </span>
-                )}
-                <button
-                  onClick={clearFilters}
-                  className="text-sm text-[#B8872E] hover:text-[#18351E] transition-colors font-bold cursor-pointer ml-1"
-                >
-                  Limpar tudo
-                </button>
-              </div>
-            )}
-
-            {/* Day list */}
-            <div className="space-y-10">
-              {isPending && (
-                <div className="bg-[#fbf5eb] border border-[#D6A64A]/30 rounded-3xl p-12 text-center shadow-xs">
-                  <div className="relative mx-auto mb-3 w-fit">
-                    <Calendar
-                      size={40}
-                      className="text-[#B8872E] animate-pulse"
-                    />
-                  </div>
-
-                  <p
-                    className="text-[#18351E] text-base font-semibold"
-                  >
-                    Carregando a programação...
-                  </p>
-                  <p className="text-sm text-[#5A463B] mt-1">
-                    Buscando os agendamentos das comunidades
-                  </p>
-                </div>
-              )}
-
-              {!isPending && isError && (
-                <div className="bg-[#fbf5eb] border border-rose-200 rounded-3xl p-12 text-center shadow-xs">
-                  <Calendar size={40} className="text-rose-400 mx-auto mb-3" />
-                  <p
-                    className="text-zinc-800 text-base font-semibold"
-                  >
-                    Não foi possível carregar a agenda
-                  </p>
-                  <p className="text-zinc-500 text-sm mt-1">
-                    Tente novamente em alguns instantes.
-                  </p>
-                </div>
-              )}
-
-              {!isPending &&
-                !isError &&
-                datesToShow.map((dateStr) => {
-                  const events = eventsByDay.get(dateStr) ?? [];
-                  const dateObj = parseDate(dateStr);
-                  const dayMeta = dayMetaByDate.get(dateStr);
-
+                {communities.map((c) => {
+                  const isSelected = selectedCommunityId === c.id;
                   return (
-                    <div key={dateStr} className="space-y-4">
-                      {/* Date Section Header */}
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-[#D6A64A]/30">
-                        <div className="flex items-center gap-3">
-                          {/* Mini Calendar Date Badge */}
-                          <div className="flex flex-col items-center justify-center bg-[#fbf5eb] border border-[#D6A64A]/50 rounded-xl px-3 py-1.5 min-w-[52px] shadow-2xs">
-                            <span className="text-[10px] font-bold uppercase text-[#B8872E] tracking-wider font-sans">
-                              {WEEKDAYS[dateObj.getDay()]}
-                            </span>
-                            <span className="text-xl font-bold text-[#18351E] font-mono leading-none">
-                              {dateObj.getDate()}
-                            </span>
-                          </div>
-
-                          <div className="flex flex-col gap-0.5">
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <h2
-                                className="text-xl sm:text-2xl font-semibold text-[#18351E]"
-                                style={{ fontFamily: "Cormorant Garamond, serif" }}
-                              >
-                                <span className="sm:hidden">
-                                  {formatDateLabel(dateStr, false)}
-                                </span>
-                                <span className="hidden sm:inline">
-                                  {formatDateLabel(dateStr, true)}
-                                </span>
-                              </h2>
-                            </div>
-                            <span className="text-sm text-[#5A463B] font-medium">
-                              {events.length} {events.length === 1 ? "celebração agendada" : "celebrações agendadas"}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Cards list */}
-                      <div className="space-y-4">
-                        {events.map((evt, i) => (
-                          <EventCard key={`${evt.id}-${i}`} event={evt} />
-                        ))}
-                      </div>
-                    </div>
+                    <button
+                      key={c.id}
+                      type="button"
+                      onClick={() => {
+                        setSelectedCommunityId(c.id);
+                        setOpenCommunityFilter(false);
+                      }}
+                      className={[
+                        "w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-sm text-left transition-colors cursor-pointer",
+                        isSelected
+                          ? "bg-[#18351E] text-[#ffe7c2] font-semibold"
+                          : "text-[#18351E] hover:bg-[#ECD6BD]/40",
+                      ].join(" ")}
+                    >
+                      <span className="truncate">
+                        {c.type === "parish_church" ? "Matriz " : "Capela "}
+                        {c.name}
+                      </span>
+                      {isSelected && (
+                        <Check className="w-4 h-4 text-[#D6A64A] shrink-0" />
+                      )}
+                    </button>
                   );
                 })}
+              </div>
+            </PopoverContent>
+          </Popover>
+        }
+      />
 
-              {!isPending &&
-                !isError &&
-                datesToShow.every(
-                  (d) => (eventsByDay.get(d) ?? []).length === 0,
-                ) && (
-                  <div className="bg-[#fbf5eb] border border-[#D6A64A]/40 rounded-3xl p-12 text-center shadow-xs">
-                    <div className="size-16 rounded-2xl bg-[#f3ece0] border border-[#D6A64A]/50 flex items-center justify-center text-[#B8872E] mx-auto mb-4">
-                      <Calendar size={32} />
-                    </div>
-                    <h3
-                      className="text-2xl font-semibold text-[#18351E] mb-2"
+      {/* Main Content */}
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 mb-32">
+        {/* Active filters bar */}
+        {hasFilters && (
+          <div className="flex items-center gap-2 mb-6 flex-wrap">
+            <span className="text-xs sm:text-sm text-[#5A463B] font-semibold uppercase tracking-wider">
+              Filtros ativos:
+            </span>
+            {selectedDate && (
+              <span className="inline-flex items-center gap-1.5 bg-[#fbf5eb] border border-[#D6A64A]/50 text-[#18351E] text-sm px-3 py-1 rounded-xl shadow-2xs font-medium">
+                <Calendar size={12} className="text-[#B8872E]" />
+                {formatDateLabel(selectedDate).split(",")[0] +
+                  ", " +
+                  parseDate(selectedDate).getDate() +
+                  " de " +
+                  MONTHS_PT[parseDate(selectedDate).getMonth()]}
+                <button
+                  type="button"
+                  aria-label="Remover filtro de data"
+                  onClick={() => setSelectedDate("")}
+                  className="ml-1 text-zinc-400 hover:text-[#18351E] cursor-pointer"
+                >
+                  <X size={12} />
+                </button>
+              </span>
+            )}
+            {selectedCommunity && (
+              <span className="inline-flex items-center gap-1.5 bg-[#fbf5eb] border border-[#D6A64A]/50 text-[#18351E] text-sm px-3 py-1 rounded-xl shadow-2xs font-medium">
+                <MapPin size={12} className="text-[#B8872E]" />
+                {selectedCommunity.name}
+                <button
+                  type="button"
+                  aria-label="Remover filtro de comunidade"
+                  onClick={() => setSelectedCommunityId("all")}
+                  className="ml-1 text-zinc-400 hover:text-[#18351E] cursor-pointer"
+                >
+                  <X size={12} />
+                </button>
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="text-sm text-[#B8872E] hover:text-[#18351E] transition-colors font-bold cursor-pointer ml-1"
+            >
+              Limpar tudo
+            </button>
+          </div>
+        )}
+
+        {/* Day list */}
+        <div className="space-y-10">
+          {isPending && (
+            <div className="bg-[#fbf5eb] border border-[#D6A64A]/30 rounded-3xl p-12 text-center shadow-xs">
+              <div className="relative mx-auto mb-3 w-fit">
+                <Calendar
+                  size={40}
+                  className="text-[#B8872E] animate-pulse"
+                />
+              </div>
+
+              <p className="text-[#18351E] text-base font-semibold">
+                Carregando a programação...
+              </p>
+              <p className="text-sm text-[#5A463B] mt-1">
+                Buscando os agendamentos das comunidades
+              </p>
+            </div>
+          )}
+
+          {!isPending && isError && (
+            <div className="bg-[#fbf5eb] border border-rose-200 rounded-3xl p-12 text-center shadow-xs">
+              <Calendar size={40} className="text-rose-400 mx-auto mb-3" />
+              <p className="text-zinc-800 text-base font-semibold">
+                Não foi possível carregar a agenda
+              </p>
+              <p className="text-zinc-500 text-sm mt-1">
+                Tente novamente em alguns instantes.
+              </p>
+            </div>
+          )}
+
+          {!isPending &&
+            !isError &&
+            datesToShow.map((dateStr) => {
+              const events = eventsByDay.get(dateStr) ?? [];
+
+              return (
+                <div key={dateStr} className="space-y-4">
+                  {/* Date Section Header */}
+                  <div className="border-b border-[#D6A64A]/25 pb-1">
+                    <h2
+                      className="text-xl sm:text-2xl font-semibold text-[#18351E]"
                       style={{ fontFamily: "Cormorant Garamond, serif" }}
                     >
-                      Nenhum evento encontrado
-                    </h3>
-                    <p className="text-sm text-[#5A463B] max-w-md mx-auto mb-6">
-                      Não encontramos celebrações para os filtros selecionados. Tente selecionar outro mês ou limpar os filtros.
-                    </p>
-                    {hasFilters && (
-                      <button
-                        onClick={clearFilters}
-                        className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#18351E] text-[#eeca94] text-sm font-semibold hover:bg-[#234125] transition-colors cursor-pointer shadow-xs"
-                      >
-                        Limpar Filtros
-                      </button>
-                    )}
+                      <span className="sm:hidden">
+                        {formatDateLabel(dateStr, false)}
+                      </span>
+                      <span className="hidden sm:inline">
+                        {formatDateLabel(dateStr, true)}
+                      </span>
+                    </h2>
                   </div>
-                )}
-            </div>
-          </div>
 
-          {/* Sidebar: AgendaMobileCalendar on mobile, MiniCalendar on desktop */}
-          <div className="w-full lg:w-80 xl:w-88 shrink-0 lg:sticky lg:top-24 lg:self-start order-1 lg:order-2">
-            <div className="lg:hidden">
-              <AgendaMobileCalendar
-                year={selectedYear}
-                month={selectedMonth}
-                selectedDate={selectedDate}
-                eventDates={eventDatesSet}
-                preceptDates={preceptDatesSet}
-                onMonthChange={(y, m) => {
-                  setSelectedYear(y);
-                  setSelectedMonth(m);
-                }}
-                onSelect={(d) => {
-                  setSelectedDate(d);
-                  if (d) {
-                    const parts = d.split("-").map(Number);
-                    setSelectedYear(parts[0]);
-                    setSelectedMonth(parts[1]);
-                  }
-                }}
-              />
-            </div>
+                  {/* Cards list */}
+                  <div className="space-y-4">
+                    {events.map((evt, i) => (
+                      <EventCard key={`${evt.id}-${i}`} event={evt} />
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
 
-            <div className="hidden lg:block">
-              <MiniCalendar
-                year={selectedYear}
-                month={selectedMonth}
-                selectedDate={selectedDate}
-                eventDates={eventDatesSet}
-                preceptDates={preceptDatesSet}
-                onMonthChange={(y, m) => {
-                  setSelectedYear(y);
-                  setSelectedMonth(m);
-                  setSelectedDate("");
-                }}
-                onSelect={(d) => {
-                  setSelectedDate(d);
-                  if (d) {
-                    const parts = d.split("-").map(Number);
-                    setSelectedYear(parts[0]);
-                    setSelectedMonth(parts[1]);
-                  }
-                }}
-              />
-            </div>
-          </div>
+          {!isPending &&
+            !isError &&
+            datesToShow.every(
+              (d) => (eventsByDay.get(d) ?? []).length === 0,
+            ) && (
+              <div className="bg-[#fbf5eb] border border-[#D6A64A]/40 rounded-3xl p-10 sm:p-12 text-center shadow-xs">
+                <div className="size-16 rounded-2xl bg-[#f3ece0] border border-[#D6A64A]/50 flex items-center justify-center text-[#B8872E] mx-auto mb-4">
+                  <Calendar size={32} />
+                </div>
+                <h3
+                  className="text-2xl font-semibold text-[#18351E] mb-2"
+                  style={{ fontFamily: "Cormorant Garamond, serif" }}
+                >
+                  {selectedDate
+                    ? "Nenhuma celebração nesta data"
+                    : "Nenhum evento encontrado"}
+                </h3>
+                <p className="text-sm text-[#5A463B] max-w-md mx-auto mb-6">
+                  {selectedDate
+                    ? "Não há missas ou eventos registrados para este dia com os filtros selecionados."
+                    : "Não encontramos celebrações para os filtros selecionados. Tente selecionar outro mês ou limpar os filtros."}
+                </p>
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                  {nextAvailableDate && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const parts = nextAvailableDate.split("-").map(Number);
+                        setSelectedYear(parts[0]);
+                        setSelectedMonth(parts[1]);
+                        setSelectedDate(nextAvailableDate);
+                      }}
+                      className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#18351E] text-[#ffe7c2] text-sm font-semibold hover:bg-[#234125] transition-colors cursor-pointer shadow-xs"
+                    >
+                      <span>
+                        Próxima celebração:{" "}
+                        {formatDateLabel(nextAvailableDate, false)}
+                      </span>
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  )}
+                  {selectedDate && (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedDate("")}
+                      className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#fbf6ee] border border-[#D6A64A]/50 text-[#18351E] text-sm font-semibold hover:bg-[#ECD6BD]/40 transition-colors cursor-pointer shadow-2xs"
+                    >
+                      Ver mês inteiro
+                    </button>
+                  )}
+                  {hasFilters && !selectedDate && (
+                    <button
+                      type="button"
+                      onClick={clearFilters}
+                      className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#18351E] text-[#ffe7c2] text-sm font-semibold hover:bg-[#234125] transition-colors cursor-pointer shadow-xs"
+                    >
+                      Limpar Filtros
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
         </div>
       </div>
 
