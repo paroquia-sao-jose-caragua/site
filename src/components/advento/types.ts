@@ -81,7 +81,7 @@ export interface AdventWeekData {
   theme: string;
   sidebarSubtitle: string;
   candleName: string;
-  candleColor: "purple" | "rose";
+  candleColor: "green" | "cream" | "rose" | "purple";
   isPublished: boolean;
   title: string;
   subtitle: string;

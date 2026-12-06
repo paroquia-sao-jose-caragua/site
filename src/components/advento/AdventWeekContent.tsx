@@ -12,7 +12,7 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
-import { ADVENT_SYMBOLS_HREF } from "./adventData";
+import { ADVENT_SYMBOLS_HREF, ADVENT_WEEKS } from "./adventData";
 import type {
   AdventFamilySuggestionIcon,
   AdventWeekData,
@@ -42,10 +42,20 @@ function SuggestionIcon({ icon }: { icon: AdventFamilySuggestionIcon }) {
   }
 }
 
+const ORDINAL_WEEK_LABEL: Record<AdventWeekId, string> = {
+  1: "Primeira",
+  2: "Segunda",
+  3: "Terceira",
+  4: "Quarta",
+};
+
 export function AdventWeekContent({
   week,
   onSelectWeek,
 }: AdventWeekContentProps) {
+  const latestPublishedWeek =
+    [...ADVENT_WEEKS].reverse().find((w) => w.isPublished) ?? ADVENT_WEEKS[0];
+
   if (!week.isPublished) {
     return (
       <article
@@ -133,10 +143,13 @@ export function AdventWeekContent({
           </p>
           <button
             type="button"
-            onClick={() => onSelectWeek(1)}
+            onClick={() => onSelectWeek(latestPublishedWeek.id)}
             className="inline-flex items-center gap-2 rounded-full bg-[#18351E] hover:bg-[#27442A] text-[#eeca94] text-sm font-semibold px-6 py-3 transition-colors cursor-pointer"
           >
-            <span>Ler a Primeira Semana (Esperança)</span>
+            <span>
+              Ler a {ORDINAL_WEEK_LABEL[latestPublishedWeek.id]} Semana (
+              {latestPublishedWeek.theme})
+            </span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
