@@ -169,7 +169,7 @@ export const ADVENT_WEEKS: AdventWeekData[] = [
     theme: "Paz",
     sidebarSubtitle: "Segundo domingo do Advento.",
     candleName: "Segunda vela — Paz",
-    candleColor: "cream",
+    candleColor: "purple",
     isPublished: true,
     title: "Preparar os caminhos do Senhor",
     subtitle: "Segunda vela — Paz",
@@ -181,16 +181,15 @@ export const ADVENT_WEEKS: AdventWeekData[] = [
     candleSection: {
       title: "Acendemos a segunda vela: a Paz",
       paragraphs: [
-        "Neste segundo domingo, mantendo acesa a primeira vela verde da esperança, acendemos a segunda vela da Coroa do Advento — de cor amarela (creme) em nossa comunidade —, símbolo da paz e da luz que dissipa as trevas.",
-        "Na tradição devocional do Advento, esta segunda vela também é chamada de vela de Belém, recordando a humilde cidade onde nasceu o Príncipe da Paz. Embora a cor litúrgica das vestes neste domingo seja o roxo, as cores das velas da Coroa podem variar conforme o costume pastoral (como verde, amarela/creme, rosa e roxa), crescendo sempre em luz rumo ao Natal.",
+        "Neste segundo domingo, mantendo acesa a primeira vela da esperança, acendemos a segunda vela da Coroa do Advento, símbolo da paz. Em uma antiga tradição devocional, ela também é chamada de vela de Belém, recordando a humilde cidade onde nasceu o Príncipe da Paz.",
+        "Segundo o Diretório sobre a Piedade Popular e a Liturgia (n. 98), o acender progressivo das quatro velas, domingo após domingo, recorda as etapas da história da salvação e simboliza a luz profética que cresce pouco a pouco até o nascimento de Cristo, o Sol de justiça.",
         "Como ensina o Catecismo da Igreja Católica, a paz não é apenas a ausência de conflitos, mas «tranquilidade da ordem», «obra da justiça» (Is 32,17) e «efeito da caridade» (CIC 2304).",
         "Ao acendermos esta segunda chama, abrimos espaço no coração e em nossa família para acolher a paz que vem de Cristo reconciliador.",
       ],
-      // Imagem pronta para habilitar assim que segunda-vela-paz.png for gerada ou adicionada em public/destaques/advento/
-      // image: {
-      //   src: "/destaques/advento/segunda-vela-paz.png",
-      //   alt: "Coroa do Advento com a primeira vela verde e a segunda vela amarela (creme) acesas, símbolo da paz",
-      // },
+      image: {
+        src: "/destaques/advento/segunda-vela-paz.png",
+        alt: "Duas velas roxas acesas na Coroa do Advento, símbolo da esperança e da paz",
+      },
     },
     gospelSection: {
       title: "O Evangelho deste domingo",
