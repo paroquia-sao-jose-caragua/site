@@ -169,31 +169,114 @@ export const ADVENT_WEEKS: AdventWeekData[] = [
     theme: "Paz",
     sidebarSubtitle: "Segundo domingo do Advento.",
     candleName: "Segunda vela — Paz",
-    candleColor: "purple",
-    isPublished: false,
+    candleColor: "cream",
+    isPublished: true,
     title: "Preparar os caminhos do Senhor",
     subtitle: "Segunda vela — Paz",
     introParagraphs: [
-      "No segundo domingo do Advento, acendemos a segunda vela roxa, contemplando o chamado à conversão, à reconciliação e à paz.",
+      "No dia 06 de dezembro de 2026, a Igreja celebra o segundo domingo do Advento. A liturgia deste dia ecoa o consolo do profeta Isaías — «Consolai, consolai o meu povo» (Is 40,1) — e nos apresenta São João Batista como o precursor imediato enviado para preparar o caminho do Senhor (cf. CIC 523).",
+      "Ao celebrar a liturgia do Advento, a Igreja atualiza a espera do Messias e une nosso coração ao desejo de João Batista: «É preciso que Ele cresça e que eu diminua» (Jo 3,30; cf. CIC 524).",
+      "Esta segunda semana é um chamado concreto à conversão, à reconciliação e à verdadeira paz, para que nenhuma agitação terrena nos impeça de correr ao encontro de Cristo.",
     ],
     candleSection: {
-      title: "Segunda vela roxa: a Paz",
+      title: "Acendemos a segunda vela: a Paz",
       paragraphs: [
-        "A segunda vela roxa recorda o chamado de São João Batista à conversão e à preparação dos caminhos do Senhor.",
+        "Neste segundo domingo, mantendo acesa a primeira vela verde da esperança, acendemos a segunda vela da Coroa do Advento — de cor amarela (creme) em nossa comunidade —, símbolo da paz e da luz que dissipa as trevas.",
+        "Na tradição devocional do Advento, esta segunda vela também é chamada de vela de Belém, recordando a humilde cidade onde nasceu o Príncipe da Paz. Embora a cor litúrgica das vestes neste domingo seja o roxo, as cores das velas da Coroa podem variar conforme o costume pastoral (como verde, amarela/creme, rosa e roxa), crescendo sempre em luz rumo ao Natal.",
+        "Como ensina o Catecismo da Igreja Católica, a paz não é apenas a ausência de conflitos, mas «tranquilidade da ordem», «obra da justiça» (Is 32,17) e «efeito da caridade» (CIC 2304).",
+        "Ao acendermos esta segunda chama, abrimos espaço no coração e em nossa família para acolher a paz que vem de Cristo reconciliador.",
       ],
+      // Imagem pronta para habilitar assim que segunda-vela-paz.png for gerada ou adicionada em public/destaques/advento/
+      // image: {
+      //   src: "/destaques/advento/segunda-vela-paz.png",
+      //   alt: "Coroa do Advento com a primeira vela verde e a segunda vela amarela (creme) acesas, símbolo da paz",
+      // },
     },
     gospelSection: {
       title: "O Evangelho deste domingo",
       reference: "Marcos 1,1-8",
+      quote: "Preparai o caminho do Senhor, endireitai suas estradas!",
       reflectionParagraphs: [
-        "São João Batista anuncia a necessidade da conversão para acolher Aquele que vem.",
+        "O Evangelho de São Marcos começa proclamando a Boa Notícia de Jesus Cristo, Filho de Deus, e nos conduz ao deserto, onde São João Batista prega um batismo de conversão para o perdão dos pecados.",
+        "O deserto é o lugar do silêncio e da verdade, onde deixamos de lado o ruído cotidiano para rever a direção da nossa vida. Segundo o Catecismo, a conversão interior é uma reorientação radical de toda a vida, um regresso a Deus de todo o coração, movido pela graça e pela confiança em sua misericórdia (cf. CIC 1428; 1431).",
+        "Com humildade, João Batista aponta para Aquele que é mais forte e que vem nos batizar com o Espírito Santo. Endireitar as estradas do Senhor significa abandonar o orgulho, perdoar e acolher a presença transformadora de Jesus.",
       ],
     },
-    previewTopics: [
-      "Segunda vela roxa da Coroa do Advento.",
-      "Conversão, reconciliação e preparação dos caminhos do Senhor.",
-      "São João Batista anuncia a necessidade da conversão.",
-    ],
+    symbolsSection: {
+      title: "Os sinais da conversão e da paz segundo a Igreja",
+      intro:
+        "A liturgia do segundo domingo do Advento (Is 40,1-5.9-11; Sl 84; 2Pd 3,8-14; Mc 1,1-8), o Catecismo da Igreja Católica (CIC) e o Código de Direito Canônico (CDC) nos oferecem pilares concretos para preparar o coração para o Natal:",
+      items: [
+        {
+          label: "O chamado do Precursor (Mc 1,3; CIC 523-524)",
+          description:
+            "São João Batista inaugura o Evangelho e prepara os caminhos do Senhor, convidando a Igreja a acolher Cristo com humildade: «É preciso que Ele cresça e que eu diminua» (Jo 3,30).",
+        },
+        {
+          label: "Conversão contínua do coração (CIC 1428; 1431)",
+          description:
+            "a penitência interior é uma reorientação radical de toda a vida para Deus, nascida da graça e sustentada pela confiança em sua misericórdia.",
+        },
+        {
+          label: "Sacramento da Reconciliação (CDC cân. 959)",
+          description:
+            "pela confissão sincera dos pecados ao sacerdote e pela absolvição sacramental, o fiel alcança de Deus o perdão e reconcilia-se com a Igreja.",
+        },
+        {
+          label: "Vida de penitência e caridade (CDC cân. 1249; CIC 1435)",
+          description:
+            "todos os fiéis são chamados a viver a conversão no cotidiano por meio da oração, da abnegação, do cumprimento fiel dos próprios deveres e de obras concretas de caridade e reconciliação.",
+        },
+        {
+          label: "A paz como obra da justiça e da caridade (CIC 2304)",
+          description:
+            "a verdadeira paz não se reduz à ausência de conflitos, mas é «tranquilidade da ordem», construída no respeito à dignidade humana e na prática assídua da fraternidade.",
+        },
+      ],
+      closing:
+        "Sustentados pela graça de Deus e pelo testemunho de São João Batista, aguardamos «novos céus e uma nova terra, onde habita a justiça» (2Pd 3,13).",
+    },
+    familySection: {
+      title: "Como viver esta segunda semana do Advento?",
+      intro:
+        "Preparar os caminhos do Senhor começa nos pequenos gestos diários. Nesta semana da paz, somos convidados à reconciliação, ao silêncio e à caridade em família.",
+      suggestions: [
+        {
+          icon: "church",
+          text: "Buscar o Sacramento da Reconciliação (Confissão) para preparar o coração para o Natal.",
+        },
+        {
+          icon: "users",
+          text: "Dar o primeiro passo para o perdão e a reconciliação em família ou na comunidade.",
+        },
+        {
+          icon: "prayer",
+          text: "Reservar momentos de silêncio e oração, deixando a pressa de lado para escutar Deus.",
+        },
+        {
+          icon: "book",
+          text: "Meditar em casa as leituras deste domingo (Is 40,1-5.9-11; Sl 84; 2Pd 3,8-14; Mc 1,1-8).",
+        },
+        {
+          icon: "heart",
+          text: "Praticar a paciência e a mansidão, sendo instrumento de paz nos ambientes onde vivemos.",
+        },
+        {
+          icon: "home",
+          text: "Acender as duas primeiras velas da Coroa do Advento em família e rezar pela paz no mundo.",
+        },
+      ],
+    },
+    reflectionSection: {
+      title: "Para refletir nesta semana",
+      questions: [
+        "Quais «estradas» em minha vida precisam ser endireitadas para acolher melhor o Senhor?",
+        "Há alguém com quem preciso buscar reconciliação ou oferecer perdão antes do Natal?",
+        "Tenho buscado o silêncio interior e os sacramentos para que a paz de Cristo habite meu coração?",
+      ],
+      prayer:
+        "Ó Deus todo-poderoso e cheio de misericórdia, que nenhuma atividade terrena nos impeça de correr ao encontro do vosso Filho; endireitai os nossos caminhos e concedei-nos a vossa paz.",
+    },
     nextWeek: {
       targetWeekId: 3,
       title: "Nossa caminhada continua: a Alegria",
