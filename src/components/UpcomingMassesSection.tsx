@@ -245,37 +245,27 @@ export function UpcomingMassesSection() {
   return (
     <section className="bg-[#fbf6ee] py-16">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Left Column: Editorial Header (sticky on desktop) */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <div className="flex items-center gap-2 mb-2 text-[#B8872E] text-sm font-semibold uppercase tracking-[0.25em]">
-              <span className="h-px w-8 bg-[#B8872E]/40" />
-              <span>CELEBRAÇÕES</span>
-            </div>
-            <h2
-              className="text-3xl md:text-5xl font-semibold text-[#18351E] mb-3"
-              style={{ fontFamily: "Cormorant Garamond, serif" }}
-            >
-              Próximas Missas
-            </h2>
-            <p className="text-lg text-[#5A463B] max-w-md font-serif leading-relaxed">
-              Acompanhe os horários das nossas celebrações e participe conosco
-              dos momentos de fé e oração.
-            </p>
-
-            <div className="hidden lg:block mt-8">
-              <Link
-                href="/agenda"
-                className="text-md font-semibold text-[#18351E] hover:text-[#B8872E] inline-flex items-center gap-1.5 transition-colors group"
-              >
-                <span>Ver agenda completa</span>
-                <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-              </Link>
-            </div>
+        {/* Header (Centered, matching OurCommunitiesSection & CleroSection) */}
+        <div className="text-left mb-12">
+          <div className="flex items-center gap-3 mb-3">
+            <span className="h-px w-12 bg-[#B8872E]/40" />
+            <span className="text-[#B8872E] text-sm font-semibold uppercase tracking-[0.3em]">
+              CELEBRAÇÕES
+            </span>
           </div>
+          <h2
+            className="text-3xl md:text-5xl font-semibold text-[#18351E] mb-3"
+            style={{ fontFamily: "Cormorant Garamond, serif" }}
+          >
+            Próximas Missas
+          </h2>
+          <p className="text-lg text-[#5A463B] font-serif leading-relaxed">
+            Acompanhe os horários das nossas celebrações e participe conosco dos
+            momentos de fé e oração.
+          </p>
+        </div>
 
-          {/* Right Column: Schedule List (scrollable on desktop) */}
-          <div className="lg:col-span-7 relative lg:pt-20">
+        {/* Content */}
         {isPending ? (
           <div className="space-y-6">
             <div className="h-12 bg-[#fbf5eb] border border-[#D6A64A]/30 rounded-xl animate-pulse w-72" />
@@ -326,9 +316,8 @@ export function UpcomingMassesSection() {
             </Link>
           </div>
         ) : (
-          <div className="relative">
-            <div className="space-y-8 lg:max-h-[430px] lg:overflow-y-auto lg:pr-2 lg:pb-12 [scrollbar-width:thin] [scrollbar-color:#D6A64A_transparent]">
-              {dayEntries.map(([dateStr, items]) => {
+          <div className="space-y-10">
+            {dayEntries.map(([dateStr, items]) => {
               return (
                 <div key={dateStr} className="space-y-4">
                   {/* Day Header - Outside the cards */}
@@ -455,26 +444,17 @@ export function UpcomingMassesSection() {
                 </div>
               );
             })}
-            </div>
-
-            {/* Subtle bottom fade on desktop to indicate scrollable content */}
-            <div
-              aria-hidden="true"
-              className="hidden lg:block pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#fbf6ee] via-[#fbf6ee]/85 to-transparent"
-            />
           </div>
         )}
 
-            <div className="flex justify-end mt-8 lg:hidden">
-              <Link
-                href="/agenda"
-                className="text-md font-semibold text-[#18351E] hover:text-[#B8872E] inline-flex items-center gap-1 transition-colors shrink-0 group"
-              >
-                <span>Ver agenda completa</span>
-                <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-              </Link>
-            </div>
-          </div>
+        <div className="flex justify-end mt-8">
+          <Link
+            href="/agenda"
+            className="text-md font-semibold text-[#18351E] hover:text-[#B8872E] inline-flex items-center gap-1 transition-colors shrink-0 group"
+          >
+            <span>Ver agenda completa</span>
+            <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+          </Link>
         </div>
 
         {/* Details Modal */}
