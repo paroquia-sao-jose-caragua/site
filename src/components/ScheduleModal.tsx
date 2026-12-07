@@ -75,7 +75,11 @@ function getMassTypeLabel(massType?: AgendaSectionEvent["massType"]) {
 export function ScheduleModal({ schedule, onClose }: ScheduleModalProps) {
   const [copied, setCopied] = useState(false);
 
-  const addressToUse = schedule.customLocation || schedule.community.address;
+  const hasCustomLocation = Boolean(schedule.customLocation?.trim());
+  const addressToUse = hasCustomLocation
+    ? schedule.customLocation!.trim()
+    : schedule.community.address;
+  const isMass = schedule.type === "mass" || schedule.eventType === "mass";
 
   const handleCopyAddress = () => {
     navigator.clipboard.writeText(addressToUse).catch(() => {});
@@ -90,11 +94,15 @@ export function ScheduleModal({ schedule, onClose }: ScheduleModalProps) {
     addressToUse
   )}`;
 
-  const communityDisplayName = `${
-    schedule.community.type === "parish_church"
-      ? "Paróquia Matriz "
-      : "Capela "
-  }${schedule.community.name}`;
+  const locationLabel = hasCustomLocation
+    ? isMass
+      ? "Local da Celebração"
+      : "Local do Evento"
+    : `${
+        schedule.community.type === "parish_church"
+          ? "Paróquia Matriz "
+          : "Capela "
+      }${schedule.community.name}`;
 
   return (
     <div
@@ -206,7 +214,7 @@ export function ScheduleModal({ schedule, onClose }: ScheduleModalProps) {
             <div className="flex items-center gap-1.5 mb-1">
               <MapPin className="w-3.5 h-3.5 text-[#B8872E]" />
               <span className="text-[11px] font-bold text-[#B8872E] uppercase tracking-wider">
-                {communityDisplayName}
+                {locationLabel}
               </span>
             </div>
             <p className="text-sm sm:text-base font-medium text-[#18351E] leading-relaxed select-all">
