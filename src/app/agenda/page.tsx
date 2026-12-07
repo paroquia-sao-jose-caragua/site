@@ -257,6 +257,7 @@ function EventCard({ event }: EventCardProps) {
   const communityName = event.community.name;
   const img = event.community.coverUrl;
   const isMass = event.type === "mass" || event.eventType === "mass";
+  const hasCustomLocation = Boolean(event.customLocation?.trim());
 
   return (
     <>
@@ -290,8 +291,8 @@ function EventCard({ event }: EventCardProps) {
               )}
             </div>
 
-            {/* Community Avatar / Cover */}
-            {img && (
+            {/* Community Avatar / Cover (oculto quando houver endereço customizado) */}
+            {!hasCustomLocation && img && (
               <img
                 src={img}
                 alt={communityName || ""}
@@ -335,8 +336,8 @@ function EventCard({ event }: EventCardProps) {
           <div className="flex items-center gap-1.5 text-sm text-[#5A463B] min-w-0">
             <MapPin className="w-3.5 h-3.5 text-[#B8872E] shrink-0" />
             <span className="font-medium text-[#5A463B] group-hover:text-[#18351E] transition-colors truncate">
-              {event.customLocation
-                ? event.customLocation
+              {hasCustomLocation
+                ? event.customLocation!.trim()
                 : `${event.community.type === "parish_church" ? "Paróquia Matriz " : "Capela "} ${communityName}`}
             </span>
           </div>

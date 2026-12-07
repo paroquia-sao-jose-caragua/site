@@ -107,7 +107,7 @@ function formatCommunityName(
   community?: Schedule["community"],
   customLocation?: string,
 ) {
-  if (customLocation) return customLocation;
+  if (customLocation?.trim()) return customLocation.trim();
   if (!community) return "Matriz São José";
   const communityType = community.type as string;
   const prefix =
@@ -344,6 +344,9 @@ export function UpcomingMassesSection() {
                         event.type === "mass" || event.eventType === "mass";
                       const communityName = event.community?.name;
                       const img = event.community?.coverUrl;
+                      const hasCustomLocation = Boolean(
+                        event.customLocation?.trim(),
+                      );
 
                       return (
                         <div
@@ -377,8 +380,8 @@ export function UpcomingMassesSection() {
                                 )}
                               </div>
 
-                              {/* Community Avatar / Cover */}
-                              {img && (
+                              {/* Community Avatar / Cover (oculto quando houver endereço customizado) */}
+                              {!hasCustomLocation && img && (
                                 <img
                                   src={img}
                                   alt={communityName || ""}

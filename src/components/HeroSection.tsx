@@ -211,7 +211,10 @@ function mapCalendarToEvents(calendar: CalendarSchedule[]) {
             }
           : {}),
         massType: schedule?.massType,
-        location: formatCommunityName(schedule.community),
+        location:
+          schedule.type === "event" && schedule.customLocation?.trim()
+            ? schedule.customLocation.trim()
+            : formatCommunityName(schedule.community),
         startTime: schedule.startTime,
         community: schedule.community,
       }),
