@@ -127,7 +127,7 @@ export function HomeNoticesSection() {
   return (
     <section
       aria-labelledby="home-notices-heading"
-      className="bg-[#fbf6ee] py-14 md:py-20"
+      className="bg-[#f3ece0] border-y border-[#D6A64A]/25 py-14 md:py-20"
     >
       <div className="max-w-7xl mx-auto px-6">
         {/* Cabeçalho alinhado à esquerda */}
@@ -198,13 +198,13 @@ export function HomeNoticesSection() {
                         href={`/mural-de-avisos/${notice.id}`}
                         className="group h-full bg-[#fbf5eb] border border-[#D6A64A]/40 hover:border-[#B8872E] rounded-2xl p-4 shadow-xs hover:shadow-md transition-all flex items-stretch gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8872E]"
                       >
-                        {/* Miniatura vertical do cartaz (2:3, object-contain sem cortes) */}
-                        <div className="w-28 sm:w-32 aspect-[2/3] rounded-xl overflow-hidden bg-[#f3ece0] border border-[#D6A64A]/25 shrink-0 flex items-center justify-center">
+                        {/* Miniatura vertical do cartaz (2:3, object-cover) */}
+                        <div className="w-28 sm:w-32 aspect-[2/3] rounded-xl overflow-hidden bg-[#ebe2d3] border border-[#D6A64A]/25 shrink-0">
                           <img
                             src={imageUrl}
                             alt={notice.title}
                             loading="lazy"
-                            className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                           />
                         </div>
 
