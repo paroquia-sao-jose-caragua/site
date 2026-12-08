@@ -84,9 +84,9 @@ export function HomeNoticesSection() {
         return nowMs >= startMs && nowMs <= endMs;
       })
       .sort((a, b) => {
-        const startA = parseBrasiliaTimestamp(a.startsAt) ?? 0;
-        const startB = parseBrasiliaTimestamp(b.startsAt) ?? 0;
-        if (startB !== startA) return startB - startA;
+        const orderA = a.sortOrder ?? 0;
+        const orderB = b.sortOrder ?? 0;
+        if (orderA !== orderB) return orderA - orderB;
         return (b.createdAt || "").localeCompare(a.createdAt || "");
       });
   }, [data?.notices]);
