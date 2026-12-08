@@ -1,4 +1,5 @@
 import { HighlightsCarousel } from "@/components/highlights/HighlightsCarousel";
+import { HomeNoticesSection } from "@/components/HomeNoticesSection";
 import { OurCommunitiesSection } from "@/components/OurCommunitiesSection";
 import { UpcomingMassesSection } from "@/components/UpcomingMassesSection";
 import { CleroSection } from "@/components/CleroSection";
@@ -9,6 +10,7 @@ export default function HomePage() {
   return (
     <main className="w-full min-h-screen bg-[#fbf6ee]">
       <HighlightsCarousel />
+      <HomeNoticesSection />
       <OurCommunitiesSection />
       <UpcomingMassesSection />
       <CleroSection />

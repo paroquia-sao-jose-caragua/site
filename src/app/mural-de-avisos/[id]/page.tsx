@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft, Calendar, Clock, ExternalLink, MapPin } from "lucide-react";
 import { getNoticeById } from "@/lib/api/notices/getById";
 import { apiBaseUrl } from "@/lib/api/utils/api";
 
@@ -84,10 +84,37 @@ export default function NoticeDetailPage() {
             return (
               <article className="space-y-8">
                 {/* Page Header Centralizado */}
-                <header className="text-center">
+                <header className="text-center space-y-3">
+                  {notice.category && (
+                    <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#ECD6BD]/40 text-[#8c6218] border border-[#D6A64A]/50">
+                      {notice.category}
+                    </span>
+                  )}
                   <h1 className="text-3xl md:text-5xl font-serif font-bold text-[#18351E] leading-tight">
                     {notice.title}
                   </h1>
+                  {(notice.eventDate || notice.eventTime || notice.eventLocation) && (
+                    <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-1 text-sm text-[#5A463B]">
+                      {notice.eventDate && (
+                        <span className="inline-flex items-center gap-1.5">
+                          <Calendar className="w-4 h-4 text-[#B8872E]" />
+                          {notice.eventDate}
+                        </span>
+                      )}
+                      {notice.eventTime && (
+                        <span className="inline-flex items-center gap-1.5">
+                          <Clock className="w-4 h-4 text-[#B8872E]" />
+                          {notice.eventTime}
+                        </span>
+                      )}
+                      {notice.eventLocation && (
+                        <span className="inline-flex items-center gap-1.5">
+                          <MapPin className="w-4 h-4 text-[#B8872E]" />
+                          {notice.eventLocation}
+                        </span>
+                      )}
+                    </div>
+                  )}
                 </header>
 
                 {imageUrl && (
