@@ -61,7 +61,7 @@ export function UrgentAlertBar() {
     <>
       <aside
         aria-label="Aviso Paroquial Urgente"
-        className={`relative z-20 w-full shadow-md select-none transition-all ${config.barBg}`}
+        className={`absolute top-0 inset-x-0 z-20 w-full shadow-md select-none transition-all ${config.barBg}`}
       >
         <div className="w-full mx-auto py-2.5 sm:py-3 flex items-center justify-between gap-3 sm:gap-6 cursor-pointer" onClick={() => alert.hasModal && setModalOpen(true)}>
           {/* Letreiro Marquee central */}
