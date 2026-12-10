@@ -85,10 +85,19 @@ export default function NoticeDetailPage() {
               <article className="space-y-8">
                 {/* Page Header Centralizado */}
                 <header className="text-center space-y-3">
-                  {notice.category && (
-                    <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#ECD6BD]/40 text-[#8c6218] border border-[#D6A64A]/50">
-                      {notice.category}
-                    </span>
+                  {(notice.scope === "diocesan" || notice.category) && (
+                    <div className="flex flex-wrap items-center justify-center gap-2">
+                      {notice.scope === "diocesan" && (
+                        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#18351E] text-[#ffe7c2]">
+                          Diocese
+                        </span>
+                      )}
+                      {notice.category && (
+                        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#ECD6BD]/40 text-[#8c6218] border border-[#D6A64A]/50">
+                          {notice.category}
+                        </span>
+                      )}
+                    </div>
                   )}
                   <h1 className="text-3xl md:text-5xl font-serif font-bold text-[#18351E] leading-tight">
                     {notice.title}

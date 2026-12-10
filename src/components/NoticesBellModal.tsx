@@ -45,7 +45,7 @@ export function NoticesBellModal({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Avisos Paroquiais em Andamento"
+      aria-label="Avisos em Andamento"
       className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-6 overflow-y-auto animate-in fade-in duration-200"
     >
       {/* Backdrop */}
@@ -64,7 +64,7 @@ export function NoticesBellModal({
             </div>
             <div>
               <h2 className="text-base sm:text-lg font-serif font-bold text-[#2d261e] leading-tight">
-                Mural de Avisos
+                Avisos e Comunicados
               </h2>
               <p className="text-xs text-[#6b5c4d]">
                 {notices.length}{" "}
@@ -129,7 +129,7 @@ export function NoticesBellModal({
             onClick={onClose}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#18351E] hover:bg-[#234b2b] text-[#fbf6ee] text-sm font-bold transition-all shadow-sm"
           >
-            <span>Ver Mural de Avisos</span>
+            <span>Ver Avisos e Comunicados</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

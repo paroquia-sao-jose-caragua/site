@@ -56,7 +56,7 @@ export function NoticesBellButton({ mode = "modal" }: NoticesBellButtonProps) {
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
-        aria-label={`Abrir mural de avisos (${notices.length} ${
+        aria-label={`Abrir avisos e comunicados (${notices.length} ${
           notices.length === 1 ? "aviso" : "avisos"
         })`}
         className="relative inline-flex items-center justify-center p-2 rounded-full text-[#18351E] hover:bg-[#ECD6BD]/50 hover:text-[#B8872E] transition-colors cursor-pointer"
@@ -85,7 +85,7 @@ export function NoticesBellButton({ mode = "modal" }: NoticesBellButtonProps) {
                   <Bell className="w-3.5 h-3.5" />
                 </div>
                 <span className="font-serif font-bold text-sm text-[#2d261e]">
-                  Mural de Avisos
+                  Avisos e Comunicados
                 </span>
               </div>
               <span className="text-xs text-[#6b5c4d]">
@@ -126,7 +126,7 @@ export function NoticesBellButton({ mode = "modal" }: NoticesBellButtonProps) {
                 onClick={() => setOpen(false)}
                 className="w-full inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full bg-[#18351E] hover:bg-[#234b2b] text-[#fbf6ee] text-xs font-bold transition-all shadow-sm"
               >
-                <span>Ver Mural de Avisos</span>
+                <span>Ver Avisos e Comunicados</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>

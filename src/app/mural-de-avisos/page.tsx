@@ -56,10 +56,10 @@ export default function MuralDeAvisosPage() {
         {/* Page Header Centralizado */}
         <div className="mb-10 text-center">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-[#18351E]">
-            Mural de Avisos
+            Avisos e Comunicados
           </h1>
           <p className="text-sm md:text-base text-[#6b5c4d] mt-2 max-w-xl mx-auto">
-            Comunicados, orientações e avisos importantes da Paróquia São José.
+            Comunicados, orientações e avisos paroquiais e diocesanos.
           </p>
         </div>
 
@@ -78,7 +78,7 @@ export default function MuralDeAvisosPage() {
               Nenhum aviso ativo no momento
             </h2>
             <p className="text-sm text-[#6b5c4d] max-w-md mx-auto">
-              Quando houver novos comunicados paroquiais, eles aparecerão aqui.
+              Quando houver novos comunicados, eles aparecerão aqui.
             </p>
           </div>
         ) : (
@@ -105,11 +105,18 @@ export default function MuralDeAvisosPage() {
 
                     <div className="flex-1 min-w-0 p-4 sm:p-6 flex flex-col justify-between gap-3">
                       <div className="space-y-1.5 sm:space-y-2">
-                        {notice.category && (
-                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#ECD6BD]/40 text-[#8c6218] border border-[#D6A64A]/50">
-                            {notice.category}
-                          </span>
-                        )}
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {notice.scope === "diocesan" && (
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#18351E] text-[#ffe7c2]">
+                              Diocese
+                            </span>
+                          )}
+                          {notice.category && (
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#ECD6BD]/40 text-[#8c6218] border border-[#D6A64A]/50">
+                              {notice.category}
+                            </span>
+                          )}
+                        </div>
                         <h2 className="text-lg sm:text-xl font-serif font-bold text-[#18351E] group-hover:text-[#8c6218] transition-colors leading-snug">
                           {notice.title}
                         </h2>

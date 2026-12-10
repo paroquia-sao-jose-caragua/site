@@ -142,7 +142,7 @@ export function HomeNoticesSection() {
             className="text-3xl md:text-5xl font-semibold text-[#18351E] mb-3"
             style={{ fontFamily: "Cormorant Garamond, serif" }}
           >
-            Avisos da Paróquia
+            Avisos e Comunicados
           </h2>
 
           <p className="text-lg text-[#5A463B] font-serif leading-relaxed">
@@ -211,10 +211,17 @@ export function HomeNoticesSection() {
                         {/* Conteúdo à direita */}
                         <div className="flex-1 min-w-0 flex flex-col justify-between py-0.5">
                           <div className="space-y-2">
-                            {/* Badge padronizada de Categoria */}
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#ECD6BD]/40 text-[#8c6218] border border-[#D6A64A]/50 max-w-full truncate">
-                              {notice.category || "Comunicado"}
-                            </span>
+                            {/* Badges de Abrangência (apenas Diocese) + Categoria */}
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              {notice.scope === "diocesan" && (
+                                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#18351E] text-[#ffe7c2]">
+                                  Diocese
+                                </span>
+                              )}
+                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#ECD6BD]/40 text-[#8c6218] border border-[#D6A64A]/50 max-w-full truncate">
+                                {notice.category || "Comunicado"}
+                              </span>
+                            </div>
 
                             <h3
                               className="text-xl sm:text-2xl font-semibold text-[#18351E] group-hover:text-[#B8872E] transition-colors leading-snug line-clamp-2"
