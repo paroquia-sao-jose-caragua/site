@@ -26,6 +26,12 @@ export function RecentNoticeItem({ notice }: { notice: Notice }) {
           {notice.title}
         </h4>
 
+        {notice.summary && (
+          <p className="text-sm text-[#5A463B] leading-relaxed line-clamp-2">
+            {notice.summary}
+          </p>
+        )}
+
         <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 text-xs text-[#5A463B]">
           <span>{getNoticeDateLabel(notice)}</span>
           <span className="ml-auto inline-flex items-center gap-1 font-semibold text-[#8c6218]">

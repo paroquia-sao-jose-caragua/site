@@ -125,7 +125,7 @@ export function HomeNoticesSection() {
               {[1, 2, 3, 4].map((i) => (
                 <div
                   key={i}
-                  className="h-[122px] sm:h-[138px] rounded-2xl bg-[#fbf5eb] border border-[#D6A64A]/35"
+                  className="h-[168px] sm:h-[176px] rounded-2xl bg-[#fbf5eb] border border-[#D6A64A]/35"
                 />
               ))}
             </div>
