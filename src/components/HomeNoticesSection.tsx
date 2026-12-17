@@ -116,7 +116,6 @@ export function HomeNoticesSection() {
             <div className="lg:col-span-3 rounded-2xl overflow-hidden bg-[#fbf5eb] border border-[#D6A64A]/35">
               <div className="w-full aspect-video bg-[#ECD6BD]/45" />
               <div className="p-5 space-y-3">
-                <div className="h-5 w-24 rounded-full bg-[#ECD6BD]/50" />
                 <div className="h-8 w-3/4 rounded bg-[#ECD6BD]/45" />
                 <div className="h-4 w-full rounded bg-[#ECD6BD]/40" />
               </div>

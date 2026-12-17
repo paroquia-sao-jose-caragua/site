@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
 import type { Notice } from "@/entities/Notice";
 import { getNoticeDateLabel } from "@/lib/notices/date";
-import { NoticeBadges } from "./NoticeBadges";
+import { DioceseBadge } from "./DioceseBadge";
 import { NoticeImage } from "./NoticeImage";
 
 export function FeaturedNoticeCard({ notice }: { notice: Notice }) {
@@ -18,7 +18,7 @@ export function FeaturedNoticeCard({ notice }: { notice: Notice }) {
       </div>
 
       <div className="flex-1 flex flex-col gap-3 p-5 sm:p-6">
-        <NoticeBadges notice={notice} />
+        <DioceseBadge notice={notice} />
 
         <h3
           className="text-2xl sm:text-3xl font-semibold text-[#18351E] group-hover:text-[#B8872E] transition-colors leading-snug line-clamp-2"

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Notice } from "@/entities/Notice";
 import { getNoticeDateLabel } from "@/lib/notices/date";
-import { NoticeBadges } from "./NoticeBadges";
+import { DioceseBadge } from "./DioceseBadge";
 import { NoticeImage } from "./NoticeImage";
 
 export function RecentNoticeItem({ notice }: { notice: Notice }) {
@@ -17,7 +17,7 @@ export function RecentNoticeItem({ notice }: { notice: Notice }) {
       </div>
 
       <div className="flex-1 min-w-0 self-stretch flex flex-col gap-1.5">
-        <NoticeBadges notice={notice} />
+        <DioceseBadge notice={notice} />
 
         <h4
           className="text-lg font-semibold text-[#18351E] group-hover:text-[#B8872E] transition-colors leading-snug line-clamp-2"
