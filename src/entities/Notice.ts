@@ -8,12 +8,15 @@ export type Notice = {
   description: string;
   category: string;
   imageId: string;
+  coverImageId?: string | null;
+  coverPosition?: "top" | "center" | "bottom";
   actionText?: string | null;
   actionUrl?: string | null;
   eventDate?: string | null;
   eventTime?: string | null;
   eventLocation?: string | null;
   sortOrder: number;
+  featured?: boolean;
   active: boolean;
   startsAt: string;
   endsAt: string;

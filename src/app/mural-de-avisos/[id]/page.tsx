@@ -5,7 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, Calendar, Clock, ExternalLink, MapPin } from "lucide-react";
 import { getNoticeById } from "@/lib/api/notices/getById";
-import { apiBaseUrl } from "@/lib/api/utils/api";
+import { getNoticeImageUrl } from "@/lib/notices/image";
 
 export default function NoticeDetailPage() {
   const params = useParams<{ id: string }>();
@@ -26,18 +26,6 @@ export default function NoticeDetailPage() {
     } else {
       router.push("/mural-de-avisos");
     }
-  };
-
-  const getImageUrl = (imageId?: string | null) => {
-    if (!imageId) return "";
-    if (
-      imageId.startsWith("http://") ||
-      imageId.startsWith("https://") ||
-      imageId.startsWith("/")
-    ) {
-      return imageId;
-    }
-    return `${apiBaseUrl}/attachments/${imageId}`;
   };
 
   return (
@@ -79,7 +67,10 @@ export default function NoticeDetailPage() {
           </div>
         ) : (
           (() => {
-            const imageUrl = getImageUrl(notice.imageId);
+            // A arte oficial tem prioridade; sem ela, mostra a capa
+            const imageUrl = getNoticeImageUrl(
+              notice.imageId || notice.coverImageId,
+            );
 
             return (
               <article className="space-y-8">
