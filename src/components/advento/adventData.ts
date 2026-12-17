@@ -295,36 +295,103 @@ export const ADVENT_WEEKS: AdventWeekData[] = [
     sidebarSubtitle: "Terceiro domingo do Advento.",
     candleName: "Terceira vela — Alegria",
     candleColor: "rose",
-    isPublished: false,
+    isPublished: true,
     title: "Domingo Gaudete: alegrai-vos no Senhor",
     subtitle: "Terceira vela — Alegria",
     introParagraphs: [
-      "No terceiro domingo do Advento, celebramos o Domingo Gaudete — expressão que significa 'alegrai-vos' —, acendendo a terceira vela, de cor rosa, pela proximidade do Natal.",
+      "O terceiro domingo do Advento é chamado Domingo Gaudete, palavra latina que significa «alegrai-vos». A liturgia pode usar a cor rosa, sinal de que o Natal está próximo.",
+      "A alegria cristã não depende de tudo estar bem: nasce da certeza de que o Senhor está perto. São Paulo nos exorta: «Estai sempre alegres. Rezai sem cessar. Dai graças em todas as circunstâncias» (1Ts 5,16-18).",
     ],
     candleSection: {
-      title: "Terceira vela rosa: a Alegria",
+      title: "Acendemos a terceira vela: a Alegria",
       paragraphs: [
-        "A cor rosa sinaliza a alegria pela proximidade do nascimento de Jesus, com São João Batista como testemunha da luz.",
+        "Mantendo acesas as velas da esperança e da paz, acendemos a vela rosa. Em uma tradição devocional, ela também é chamada de vela dos pastores, que receberam o anúncio de uma grande alegria (cf. Lc 2,10).",
+        "O Catecismo ensina que a alegria é fruto da caridade e do Espírito Santo (cf. CIC 1829; 1832). Por isso, ela cresce quando rezamos e amamos o próximo.",
       ],
+      image: {
+        src: "/destaques/advento/terceira-vela-alegria.png",
+        alt: "Coroa do Advento com duas velas roxas e uma vela rosa acesas, símbolo da alegria no Domingo Gaudete",
+      },
     },
     gospelSection: {
       title: "O Evangelho deste domingo",
       reference: "João 1,6-8.19-28",
+      quote:
+        "Eu sou a voz que grita no deserto: «Aplainai o caminho do Senhor».",
       reflectionParagraphs: [
-        "João Batista dá testemunho da Luz que está prestes a brilhar entre nós.",
+        "João Batista não era a luz, mas veio para dar testemunho da luz. Ele não atrai a atenção para si: aponta para Cristo.",
+        "Como João, somos chamados a testemunhar o Senhor com humildade, para que as pessoas o encontrem por meio de nossas palavras e atitudes (cf. CIC 719).",
       ],
     },
-    previewTopics: [
-      "Terceira vela, de cor rosa.",
-      "Domingo Gaudete, expressão que significa alegrai-vos.",
-      "Alegria pela proximidade do Natal.",
-      "João Batista como testemunha da luz.",
-    ],
+    symbolsSection: {
+      title: "Os sinais da alegria",
+      intro:
+        "As leituras deste domingo (Is 61,1-2a.10-11; Cântico de Maria, Lc 1,46-54; 1Ts 5,16-24; Jo 1,6-8.19-28) mostram de onde vem a alegria do cristão:",
+      items: [
+        {
+          label: "Boa nova aos pobres (Is 61,1)",
+          description:
+            "a alegria do Evangelho se torna consolo para quem sofre.",
+        },
+        {
+          label: "O cântico de Maria (Lc 1,46-54)",
+          description:
+            "quem reconhece o que Deus faz em sua vida aprende a louvar e agradecer.",
+        },
+        {
+          label: "Coleta para a Evangelização",
+          description:
+            "no Brasil, o terceiro domingo do Advento é dia de oferta para sustentar a missão evangelizadora da Igreja.",
+        },
+      ],
+      closing: "«Aquele que vos chama é fiel» (1Ts 5,24).",
+    },
+    familySection: {
+      title: "Como viver esta terceira semana do Advento?",
+      intro:
+        "A partir de 17 de dezembro, a Igreja intensifica a preparação imediata para o Natal. É um bom momento para rezar em família e levar alegria a quem precisa.",
+      suggestions: [
+        {
+          icon: "church",
+          text: "Participar da Santa Missa e, se ainda não o fez, buscar a Confissão.",
+        },
+        {
+          icon: "prayer",
+          text: "Participar da Novena de Natal, em família ou na comunidade.",
+        },
+        {
+          icon: "home",
+          text: "Montar ou completar o presépio, deixando a manjedoura vazia até a noite de Natal.",
+        },
+        {
+          icon: "heart",
+          text: "Partilhar alimentos, tempo ou atenção com quem passa necessidade.",
+        },
+        {
+          icon: "users",
+          text: "Visitar ou telefonar para um doente, um idoso ou alguém que vive só.",
+        },
+        {
+          icon: "book",
+          text: "Rezar o Cântico de Maria, o Magnificat (Lc 1,46-55).",
+        },
+      ],
+    },
+    reflectionSection: {
+      title: "Para refletir nesta semana",
+      questions: [
+        "Onde tenho buscado minha alegria?",
+        "Minhas palavras e atitudes apontam para Cristo ou para mim?",
+        "Quem precisa receber de mim um sinal de alegria nestes dias?",
+      ],
+      prayer:
+        "Senhor, dai-nos a alegria de quem sabe que estais perto, e fazei de nós testemunhas da vossa luz. Amém.",
+    },
     nextWeek: {
       targetWeekId: 4,
       title: "Nossa caminhada continua: o Amor",
       description:
-        "Na quarta semana do Advento, contemplaremos o amor de Deus pela humanidade e o 'sim' humilde da Virgem Maria.",
+        "Na quarta semana do Advento, contemplaremos o amor de Deus pela humanidade e o «sim» humilde da Virgem Maria.",
       buttonLabel: "Conheça a quarta semana",
     },
   },
@@ -339,30 +406,98 @@ export const ADVENT_WEEKS: AdventWeekData[] = [
     sidebarSubtitle: "Quarto domingo do Advento.",
     candleName: "Quarta vela — Amor",
     candleColor: "purple",
-    isPublished: false,
-    title: "O amor de Deus revelado no 'sim' de Maria",
+    isPublished: true,
+    title: "O amor de Deus revelado no «sim» de Maria",
     subtitle: "Quarta vela — Amor",
     introParagraphs: [
-      "No quarto domingo do Advento, acendemos a quarta vela roxa, contemplando o amor de Deus pela humanidade e a fé, humildade e disponibilidade da Virgem Maria diante da Anunciação do Anjo Gabriel.",
+      "No quarto domingo do Advento, a Igreja volta o olhar para a Virgem Maria e o anúncio do anjo Gabriel. O Natal está às portas.",
+      "Deus cumpre a promessa feita a Davi (2Sm 7) e, por amor, vem morar entre nós. Maria acolhe esse amor com fé e total disponibilidade.",
     ],
     candleSection: {
-      title: "Quarta vela roxa: o Amor",
+      title: "Acendemos a quarta vela: o Amor",
       paragraphs: [
-        "Todas as quatro velas da Coroa do Advento brilham, preparando nosso coração para acolher Jesus no Natal.",
+        "Acendemos a quarta vela, e a Coroa do Advento brilha por inteiro. Em uma tradição devocional, ela também é chamada de vela dos anjos, que anunciam a chegada do Salvador.",
+        "A luz que cresceu a cada domingo anuncia Cristo, a luz do mundo (cf. Jo 8,12), que se aproxima.",
       ],
+      image: {
+        src: "/destaques/advento/quarta-vela-amor.png",
+        alt: "Coroa do Advento com todas as quatro velas acesas, símbolo do amor na quarta semana do Advento",
+      },
     },
     gospelSection: {
       title: "O Evangelho deste domingo",
       reference: "Lucas 1,26-38",
+      quote:
+        "Eis aqui a serva do Senhor; faça-se em mim segundo a tua palavra!",
       reflectionParagraphs: [
-        "Na Anunciação do Anjo Gabriel, Maria acolhe com fé e humildade o projeto de amor de Deus.",
+        "Ao responder ao anjo, Maria se entrega inteiramente à vontade de Deus e coopera, pela fé e obediência, com o mistério da salvação (cf. CIC 494).",
+        "O amor verdadeiro confia e se coloca a serviço. Logo depois da Anunciação, Maria parte apressadamente para ajudar sua prima Isabel (cf. Lc 1,39).",
       ],
     },
-    previewTopics: [
-      "Quarta vela roxa da Coroa do Advento.",
-      "Amor de Deus pela humanidade.",
-      "Fé, humildade e disponibilidade da Virgem Maria.",
-      "Anunciação do Anjo Gabriel.",
-    ],
+    symbolsSection: {
+      title: "Com Maria, à espera do Senhor",
+      intro:
+        "As leituras deste domingo (2Sm 7,1-5.8b-12.14a.16; Sl 88; Rm 16,25-27; Lc 1,26-38) e a tradição da Igreja nos ajudam a viver os últimos dias do Advento:",
+      items: [
+        {
+          label: "Maria, cheia de graça (CIC 722)",
+          description:
+            "o Espírito Santo a preparou para ser a Mãe do Salvador.",
+        },
+        {
+          label: "Antífonas do Ó (17 a 23 de dezembro)",
+          description:
+            "a Liturgia das Horas invoca o Messias com títulos bíblicos e suplica: vinde!",
+        },
+        {
+          label: "O presépio",
+          description:
+            "difundido a partir de São Francisco de Assis, em Greccio (1223), ajuda a contemplar a humildade do Filho de Deus.",
+        },
+      ],
+      closing:
+        "O Natal se celebra em um clima de sobriedade, simplicidade alegre e solidariedade com os pobres (cf. Diretório sobre a Piedade Popular e a Liturgia, n. 105).",
+    },
+    familySection: {
+      title: "Como viver esta quarta semana do Advento?",
+      intro:
+        "São poucos dias até o Natal. Mais do que correr com os preparativos, é tempo de preparar o coração, como Maria.",
+      suggestions: [
+        {
+          icon: "prayer",
+          text: "Rezar o Ângelus, recordando o anúncio do anjo e o «sim» de Maria.",
+        },
+        {
+          icon: "users",
+          text: "Concluir a Novena de Natal em família ou na comunidade.",
+        },
+        {
+          icon: "church",
+          text: "Participar da Missa do Natal do Senhor, solenidade de preceito.",
+        },
+        {
+          icon: "heart",
+          text: "Acolher na ceia ou ajudar alguém que passaria o Natal sozinho ou em necessidade.",
+        },
+        {
+          icon: "book",
+          text: "Ler o relato do nascimento de Jesus (Lc 2,1-20) antes da ceia.",
+        },
+        {
+          icon: "home",
+          text: "Na noite de Natal, colocar o Menino Jesus no presépio com uma oração em família.",
+        },
+      ],
+    },
+    reflectionSection: {
+      title: "Para refletir nesta semana",
+      questions: [
+        "Qual «sim» Deus está me pedindo hoje?",
+        "Meus preparativos deixam espaço para Jesus?",
+        "Como posso, como Maria, colocar-me a serviço de quem precisa?",
+      ],
+      prayer:
+        "Senhor, como Maria, queremos acolher a vossa Palavra. Fazei do nosso coração e do nosso lar uma morada para o vosso Filho. Amém.",
+    },
   },
 ];
