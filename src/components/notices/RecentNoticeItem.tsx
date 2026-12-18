@@ -9,14 +9,14 @@ export function RecentNoticeItem({ notice }: { notice: Notice }) {
   return (
     <Link
       href={`/mural-de-avisos/${notice.id}`}
-      className="group h-full flex items-start gap-4 p-3 bg-[#fbf5eb] border border-[#D6A64A]/40 hover:border-[#B8872E] rounded-2xl shadow-xs hover:shadow-md transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8872E]"
+      className="group flex items-start gap-4 py-4 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8872E]"
     >
-      <div className="w-24 sm:w-28 aspect-square shrink-0 rounded-xl overflow-hidden bg-[#ebe2d3] border border-[#D6A64A]/25">
+      <div className="size-20 shrink-0 rounded-lg overflow-hidden bg-[#ebe2d3] border border-[#D6A64A]/25">
         {/* alt vazio: o título ao lado já descreve o aviso */}
         <NoticeImage notice={notice} shape="square" alt="" />
       </div>
 
-      <div className="flex-1 min-w-0 self-stretch flex flex-col gap-1.5">
+      <div className="flex-1 min-w-0 flex flex-col gap-1">
         <DioceseBadge notice={notice} />
 
         <h4
@@ -27,15 +27,15 @@ export function RecentNoticeItem({ notice }: { notice: Notice }) {
         </h4>
 
         {notice.summary && (
-          <p className="text-sm text-[#5A463B] leading-relaxed line-clamp-2">
+          <p className="text-sm text-[#5A463B] leading-snug line-clamp-2">
             {notice.summary}
           </p>
         )}
 
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 text-xs text-[#5A463B]">
+        <div className="mt-0.5 flex items-center justify-between gap-x-3 text-xs text-[#5A463B]/80">
           <span>{getNoticeDateLabel(notice)}</span>
-          <span className="ml-auto inline-flex items-center gap-1 font-semibold text-[#8c6218]">
-            Ver
+          <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-semibold text-[#8c6218]">
+            Ver<span className="hidden min-[420px]:inline"> comunicado</span>
             <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
           </span>
         </div>

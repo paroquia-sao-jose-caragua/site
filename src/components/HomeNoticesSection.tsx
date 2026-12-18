@@ -120,12 +120,15 @@ export function HomeNoticesSection() {
                 <div className="h-4 w-full rounded bg-[#ECD6BD]/40" />
               </div>
             </div>
-            <div className="lg:col-span-2 grid content-start grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-3">
+            <div className="lg:col-span-2 divide-y divide-[#D6A64A]/30">
               {[1, 2, 3, 4].map((i) => (
-                <div
-                  key={i}
-                  className="h-[168px] sm:h-[176px] rounded-2xl bg-[#fbf5eb] border border-[#D6A64A]/35"
-                />
+                <div key={i} className="flex gap-4 py-4">
+                  <div className="size-20 shrink-0 rounded-lg bg-[#ECD6BD]/45" />
+                  <div className="flex-1 space-y-2 pt-1">
+                    <div className="h-5 w-3/4 rounded bg-[#ECD6BD]/45" />
+                    <div className="h-3 w-full rounded bg-[#ECD6BD]/40" />
+                  </div>
+                </div>
               ))}
             </div>
           </div>
@@ -141,7 +144,7 @@ export function HomeNoticesSection() {
 
             <div className="lg:col-span-2 min-w-0">
               <h3 className="sr-only">Outros avisos</h3>
-              <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-3">
+              <ul className="divide-y divide-[#D6A64A]/30 border-y border-[#D6A64A]/30 lg:border-t-0 lg:-mt-4">
                 {others.map((notice) => (
                   <li key={notice.id} className="min-w-0">
                     <RecentNoticeItem notice={notice} />
