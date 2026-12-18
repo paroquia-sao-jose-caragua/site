@@ -7,7 +7,7 @@ import { getNoticeImageUrl } from "@/lib/notices/image";
 
 interface NoticeImageProps {
   notice: Notice;
-  /** `wide` para áreas 16:9; `square` para miniaturas 1:1 */
+  /** `wide` para áreas panorâmicas 21:9; `square` para miniaturas 1:1 */
   shape: "wide" | "square";
   alt: string;
 }

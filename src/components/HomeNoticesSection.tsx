@@ -114,7 +114,7 @@ export function HomeNoticesSection() {
         {isPending ? (
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 animate-pulse">
             <div className="lg:col-span-3 rounded-2xl overflow-hidden bg-[#fbf5eb] border border-[#D6A64A]/35">
-              <div className="w-full aspect-video bg-[#ECD6BD]/45" />
+              <div className="w-full aspect-[21/9] bg-[#ECD6BD]/45" />
               <div className="p-5 space-y-3">
                 <div className="h-8 w-3/4 rounded bg-[#ECD6BD]/45" />
                 <div className="h-4 w-full rounded bg-[#ECD6BD]/40" />
