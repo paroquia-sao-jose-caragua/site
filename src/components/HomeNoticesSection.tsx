@@ -9,7 +9,7 @@ import { RecentNoticeItem } from "@/components/notices/RecentNoticeItem";
 import { getActiveNotices } from "@/lib/api/notices/getActive";
 import type { Notice } from "@/entities/Notice";
 
-const OTHER_NOTICES_LIMIT = 4;
+const OTHER_NOTICES_LIMIT = 3;
 
 /**
  * Converte string de data para timestamp UTC considerando fuso de Brasília (UTC-03:00)
@@ -135,7 +135,7 @@ export function HomeNoticesSection() {
               </div>
             </div>
             <div className="border-t border-[#D6A64A]/35 divide-y divide-[#D6A64A]/35 border-b">
-              {[1, 2, 3, 4].map((i) => (
+              {[1, 2, 3].map((i) => (
                 <div key={i} className="flex gap-4 py-[18px]">
                   <div className="w-24 sm:w-36 aspect-[3/2] shrink-0 rounded-[10px] bg-[#ECD6BD]/45" />
                   <div className="flex-1 space-y-2 pt-1">
