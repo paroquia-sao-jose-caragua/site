@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, ChevronRight } from "lucide-react";
 import { getActiveNotices } from "@/lib/api/notices/getActive";
-import { apiBaseUrl } from "@/lib/api/utils/api";
+import { NoticeImage } from "@/components/notices/NoticeImage";
 import type { Notice } from "@/entities/Notice";
 
 export default function MuralDeAvisosPage() {
@@ -24,18 +24,6 @@ export default function MuralDeAvisosPage() {
     } else {
       router.push("/");
     }
-  };
-
-  const getImageUrl = (id?: string | null) => {
-    if (!id) return "";
-    if (
-      id.startsWith("http://") ||
-      id.startsWith("https://") ||
-      id.startsWith("/")
-    ) {
-      return id;
-    }
-    return `${apiBaseUrl}/attachments/${id}`;
   };
 
   return (
@@ -83,40 +71,26 @@ export default function MuralDeAvisosPage() {
           </div>
         ) : (
           <div className="space-y-5">
-            {notices.map((notice: Notice) => {
-              const imageUrl = getImageUrl(notice.imageId);
-
-              return (
+            {notices.map((notice: Notice) => (
                 <Link
                   key={notice.id}
                   href={`/mural-de-avisos/${notice.id}`}
                   className="block bg-[#fbf5eb] border border-[#D6A64A]/40 hover:border-[#B8872E] rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all group"
                 >
                   <div className="flex flex-col sm:flex-row">
-                    {imageUrl && (
-                      <div className="w-full sm:w-72 md:w-80 aspect-video sm:aspect-auto sm:min-h-[200px] bg-stone-100 shrink-0 overflow-hidden">
-                        <img
-                          src={imageUrl}
-                          alt={notice.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        />
+                    <div className="relative w-full sm:w-72 md:w-80 aspect-video sm:aspect-auto sm:min-h-[200px] shrink-0 overflow-hidden bg-[#ebe2d3]">
+                      <div className="absolute inset-0">
+                        <NoticeImage notice={notice} shape="wide" alt="" />
                       </div>
-                    )}
+                    </div>
 
                     <div className="flex-1 min-w-0 p-4 sm:p-6 flex flex-col justify-between gap-3">
                       <div className="space-y-1.5 sm:space-y-2">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          {notice.scope === "diocesan" && (
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#18351E] text-[#ffe7c2]">
-                              Diocese
-                            </span>
-                          )}
-                          {notice.category && (
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#ECD6BD]/40 text-[#8c6218] border border-[#D6A64A]/50">
-                              {notice.category}
-                            </span>
-                          )}
-                        </div>
+                        {notice.scope === "diocesan" && (
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#18351E] text-[#ffe7c2]">
+                            Diocese
+                          </span>
+                        )}
                         <h2 className="text-lg sm:text-xl font-serif font-bold text-[#18351E] group-hover:text-[#8c6218] transition-colors leading-snug">
                           {notice.title}
                         </h2>
@@ -135,8 +109,7 @@ export default function MuralDeAvisosPage() {
                     </div>
                   </div>
                 </Link>
-              );
-            })}
+            ))}
           </div>
         )}
       </div>

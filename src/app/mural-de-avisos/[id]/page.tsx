@@ -5,7 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, Calendar, Clock, ExternalLink, MapPin } from "lucide-react";
 import { getNoticeById } from "@/lib/api/notices/getById";
-import { apiBaseUrl } from "@/lib/api/utils/api";
+import { getNoticeImageUrl } from "@/lib/notices/image";
 
 export default function NoticeDetailPage() {
   const params = useParams<{ id: string }>();
@@ -26,18 +26,6 @@ export default function NoticeDetailPage() {
     } else {
       router.push("/mural-de-avisos");
     }
-  };
-
-  const getImageUrl = (imageId?: string | null) => {
-    if (!imageId) return "";
-    if (
-      imageId.startsWith("http://") ||
-      imageId.startsWith("https://") ||
-      imageId.startsWith("/")
-    ) {
-      return imageId;
-    }
-    return `${apiBaseUrl}/attachments/${imageId}`;
   };
 
   return (
@@ -79,25 +67,19 @@ export default function NoticeDetailPage() {
           </div>
         ) : (
           (() => {
-            const imageUrl = getImageUrl(notice.imageId);
+            // A arte oficial tem prioridade; sem ela, mostra a capa
+            const imageUrl = getNoticeImageUrl(
+              notice.imageId || notice.coverImageId,
+            );
 
             return (
               <article className="space-y-8">
                 {/* Page Header Centralizado */}
                 <header className="text-center space-y-3">
-                  {(notice.scope === "diocesan" || notice.category) && (
-                    <div className="flex flex-wrap items-center justify-center gap-2">
-                      {notice.scope === "diocesan" && (
-                        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#18351E] text-[#ffe7c2]">
-                          Diocese
-                        </span>
-                      )}
-                      {notice.category && (
-                        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#ECD6BD]/40 text-[#8c6218] border border-[#D6A64A]/50">
-                          {notice.category}
-                        </span>
-                      )}
-                    </div>
+                  {notice.scope === "diocesan" && (
+                    <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#18351E] text-[#ffe7c2]">
+                      Diocese
+                    </span>
                   )}
                   <h1 className="text-3xl md:text-5xl font-serif font-bold text-[#18351E] leading-tight">
                     {notice.title}
