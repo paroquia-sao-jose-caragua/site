@@ -13,7 +13,7 @@ export function FeaturedNoticeCard({ notice }: { notice: Notice }) {
       href={`/mural-de-avisos/${notice.id}`}
       className="group h-full flex flex-col bg-[#fbf5eb] border border-[#D6A64A]/40 hover:border-[#B8872E] rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8872E]"
     >
-      <div className="w-full aspect-[21/9] overflow-hidden bg-[#ebe2d3]">
+      <div className="relative w-full aspect-[21/9] overflow-hidden bg-[#ebe2d3]">
         <NoticeImage notice={notice} shape="wide" alt={notice.title} />
       </div>
 
