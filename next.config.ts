@@ -1,7 +1,24 @@
 import type { NextConfig } from "next";
 
+// Hosts autorizados a passar pelo otimizador de imagens (/_next/image).
+// O host da API muda por ambiente, então vem de NEXT_PUBLIC_BASE_API_URL.
+const apiUrl = process.env.NEXT_PUBLIC_BASE_API_URL
+	? new URL(process.env.NEXT_PUBLIC_BASE_API_URL)
+	: null;
+
 const nextConfig: NextConfig = {
-	/* config options here */
+	images: {
+		remotePatterns: apiUrl
+			? [
+					{
+						protocol: apiUrl.protocol === "http:" ? "http" : "https",
+						hostname: apiUrl.hostname,
+						port: apiUrl.port,
+						pathname: "/attachments/**",
+					},
+				]
+			: [],
+	},
 };
 
 export default nextConfig;
