@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { Church, MapPin, ChevronRight, Sparkles } from "lucide-react";
 import { useCommunities } from "@/lib/api/communities/use-communities";
@@ -135,11 +136,13 @@ export default function CommunitiesIndexPage() {
                   >
                     <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 flex-1 w-full">
                       {/* Foto da Matriz */}
-                      <div className="w-full sm:w-60 md:w-80 h-56 sm:h-64 lg:h-auto shrink-0 rounded-2xl overflow-hidden bg-[#f3ece0] border border-[#D6A64A]/30">
-                        <img
+                      <div className="relative w-full sm:w-60 md:w-80 h-56 sm:h-64 shrink-0 rounded-2xl overflow-hidden bg-[#f3ece0] border border-[#D6A64A]/30">
+                        <Image
                           src={getImageUrl(matriz.coverUrl, matriz.coverId)}
                           alt={matriz.name}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          fill
+                          sizes="(min-width: 768px) 320px, (min-width: 640px) 240px, 100vw"
+                          className="object-cover group-hover:scale-105 transition-transform duration-500"
                         />
                       </div>
 
@@ -250,11 +253,13 @@ export default function CommunitiesIndexPage() {
                         >
                           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5">
                             {/* Foto da Capela */}
-                            <div className="w-full sm:w-28 sm:h-28 md:w-32 md:h-32 shrink-0 h-40 rounded-2xl overflow-hidden border border-[#D6A64A]/30 bg-[#f3ece0]">
-                              <img
+                            <div className="relative w-full sm:w-28 sm:h-28 md:w-32 md:h-32 shrink-0 h-40 rounded-2xl overflow-hidden border border-[#D6A64A]/30 bg-[#f3ece0]">
+                              <Image
                                 src={cover}
                                 alt={community.name}
-                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                fill
+                                sizes="(min-width: 768px) 128px, (min-width: 640px) 112px, 100vw"
+                                className="object-cover group-hover:scale-105 transition-transform duration-500"
                               />
                             </div>
 
