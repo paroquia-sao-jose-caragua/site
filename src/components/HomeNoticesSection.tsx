@@ -137,7 +137,7 @@ export function HomeNoticesSection() {
             <div className="border-t border-[#D6A64A]/35 divide-y divide-[#D6A64A]/35 border-b">
               {[1, 2, 3, 4].map((i) => (
                 <div key={i} className="flex gap-4 py-[18px]">
-                  <div className="size-22 shrink-0 rounded-[10px] bg-[#ECD6BD]/45" />
+                  <div className="w-24 sm:w-36 aspect-[3/2] shrink-0 rounded-[10px] bg-[#ECD6BD]/45" />
                   <div className="flex-1 space-y-2 pt-1">
                     <div className="h-3 w-1/3 rounded bg-[#ECD6BD]/40" />
                     <div className="h-5 w-3/4 rounded bg-[#ECD6BD]/45" />

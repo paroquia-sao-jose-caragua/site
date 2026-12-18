@@ -11,7 +11,7 @@ export function RecentNoticeItem({ notice }: { notice: Notice }) {
       href={`/mural-de-avisos/${notice.id}`}
       className="group flex items-start gap-4 py-[18px] rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8872E]"
     >
-      <div className="size-22 shrink-0 rounded-[10px] overflow-hidden bg-[#ebe2d3] border border-[#D6A64A]/30">
+      <div className="w-24 sm:w-36 aspect-[3/2] shrink-0 rounded-[10px] overflow-hidden bg-[#ebe2d3] border border-[#D6A64A]/30">
         {/* alt vazio: o título ao lado já descreve o aviso */}
         <NoticeImage notice={notice} shape="square" alt="" />
       </div>
@@ -29,6 +29,12 @@ export function RecentNoticeItem({ notice }: { notice: Notice }) {
         >
           {notice.title}
         </h4>
+
+        {notice.summary && (
+          <p className="text-sm text-[#5A463B] leading-snug line-clamp-2">
+            {notice.summary}
+          </p>
+        )}
       </div>
 
       <ArrowRight
