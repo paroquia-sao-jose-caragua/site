@@ -45,6 +45,20 @@ function getNowBrasiliaTimestamp(): number {
   return Date.parse(isoBrasilia);
 }
 
+function ViewAllButton() {
+  return (
+    <div className="mt-7 flex justify-center">
+      <Link
+        href="/mural-de-avisos"
+        className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-[#18351E] hover:bg-[#234b2b] text-[#fbf6ee] font-semibold text-sm sm:text-base shadow-sm hover:shadow-md transition-all"
+      >
+        <span>Ver todos os avisos</span>
+        <ArrowRight className="w-4 h-4" />
+      </Link>
+    </div>
+  );
+}
+
 export function HomeNoticesSection() {
   const { data, isPending, isError } = useQuery({
     queryKey: ["active-notices"],
@@ -112,67 +126,52 @@ export function HomeNoticesSection() {
         </div>
 
         {isPending ? (
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 animate-pulse">
-            <div className="lg:col-span-3 rounded-2xl overflow-hidden bg-[#fbf5eb] border border-[#D6A64A]/35">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 animate-pulse">
+            <div className="lg:col-span-2 rounded-2xl overflow-hidden bg-[#fbf5eb] border border-[#D6A64A]/35">
               <div className="w-full aspect-[21/9] bg-[#ECD6BD]/45" />
-              <div className="p-5 space-y-3">
+              <div className="p-6 space-y-3">
                 <div className="h-8 w-3/4 rounded bg-[#ECD6BD]/45" />
                 <div className="h-4 w-full rounded bg-[#ECD6BD]/40" />
               </div>
             </div>
-            <div className="lg:col-span-2 divide-y divide-[#D6A64A]/30">
+            <div className="border-t border-[#D6A64A]/35 divide-y divide-[#D6A64A]/35 border-b">
               {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="flex gap-4 py-4">
-                  <div className="size-20 shrink-0 rounded-lg bg-[#ECD6BD]/45" />
+                <div key={i} className="flex gap-4 py-[18px]">
+                  <div className="size-22 shrink-0 rounded-[10px] bg-[#ECD6BD]/45" />
                   <div className="flex-1 space-y-2 pt-1">
+                    <div className="h-3 w-1/3 rounded bg-[#ECD6BD]/40" />
                     <div className="h-5 w-3/4 rounded bg-[#ECD6BD]/45" />
-                    <div className="h-3 w-full rounded bg-[#ECD6BD]/40" />
                   </div>
                 </div>
               ))}
             </div>
           </div>
         ) : others.length === 0 ? (
-          <div className="max-w-3xl mx-auto">
-            <FeaturedNoticeCard notice={featured} />
-          </div>
+          <>
+            <div className="max-w-3xl mx-auto">
+              <FeaturedNoticeCard notice={featured} />
+            </div>
+            <ViewAllButton />
+          </>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-5">
-            <div className="lg:col-span-3 min-w-0">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+            <div className="lg:col-span-2 min-w-0">
               <FeaturedNoticeCard notice={featured} />
             </div>
 
-            <div className="lg:col-span-2 min-w-0">
+            <div className="min-w-0">
               <h3 className="sr-only">Outros avisos</h3>
-              <ul className="divide-y divide-[#D6A64A]/30 border-y border-[#D6A64A]/30 lg:border-t-0 lg:-mt-4">
+              <ul className="divide-y divide-[#D6A64A]/35 border-y border-[#D6A64A]/35">
                 {others.map((notice) => (
                   <li key={notice.id} className="min-w-0">
                     <RecentNoticeItem notice={notice} />
                   </li>
                 ))}
               </ul>
+              <ViewAllButton />
             </div>
           </div>
         )}
-
-        {/* Botão centralizado para o Mural completo */}
-        <div className="mt-10 flex items-center justify-center gap-4">
-          <span
-            aria-hidden="true"
-            className="hidden sm:block h-px flex-1 max-w-44 bg-[#D6A64A]/35"
-          />
-          <Link
-            href="/mural-de-avisos"
-            className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-[#18351E] hover:bg-[#234b2b] text-[#fbf6ee] font-semibold text-sm sm:text-base shadow-sm hover:shadow-md transition-all"
-          >
-            <span>Ver todos os avisos</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-          <span
-            aria-hidden="true"
-            className="hidden sm:block h-px flex-1 max-w-44 bg-[#D6A64A]/35"
-          />
-        </div>
       </div>
     </section>
   );
