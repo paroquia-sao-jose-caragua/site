@@ -1,6 +1,7 @@
 "use client";
 
 import { use } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight, ArrowLeft, Sparkles, BookOpen, ExternalLink } from "lucide-react";
 import { CrossIcon } from "@/components/icons/CrossIcon";
@@ -135,11 +136,13 @@ export default function ClergyDetailPage({ params }: PageProps) {
                       className="group flex items-center justify-between gap-4 bg-[#fbf5eb] border border-[#D6A64A]/40 hover:border-[#B8872E] rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-md transition-all no-underline"
                     >
                       <div className="flex items-center gap-3.5 min-w-0">
-                        <div className="size-14 rounded-xl overflow-hidden shrink-0 border border-[#D6A64A]/30">
-                          <img
+                        <div className="relative size-14 rounded-xl overflow-hidden shrink-0 border border-[#D6A64A]/30">
+                          <Image
                             src="/vatican-news-logoicon.png"
                             alt="Vatican News"
-                            className="w-full h-full object-cover"
+                            fill
+                            sizes="56px"
+                            className="object-cover"
                           />
                         </div>
 
@@ -172,9 +175,11 @@ export default function ClergyDetailPage({ params }: PageProps) {
                     >
                       <div className="flex items-center gap-3.5 min-w-0">
                         <div className="size-14 rounded-xl overflow-hidden shrink-0 border border-[#D6A64A]/30 bg-white p-1 flex items-center justify-center">
-                          <img
+                          <Image
                             src="/diocese-logoicon.webp"
                             alt="Diocese de Caraguatatuba"
+                            width={48}
+                            height={48}
                             className="w-full h-full object-contain"
                           />
                         </div>
@@ -214,10 +219,13 @@ export default function ClergyDetailPage({ params }: PageProps) {
               {/* Direita: Foto do Clérigo (sem borda aninhada) */}
               <div className="lg:col-span-5 flex justify-center lg:justify-end">
                 <div className="relative h-72 sm:h-auto sm:aspect-[3/4] w-full max-w-sm rounded-3xl overflow-hidden border border-[#D6A64A]/40 shadow-xl bg-[#f3ece0]">
-                  <img
+                  <Image
                     src={getClergyPhotoUrl(member)}
                     alt={member.name}
-                    className="w-full h-full object-cover object-top"
+                    fill
+                    priority
+                    sizes="(min-width: 640px) 384px, 100vw"
+                    className="object-cover object-top"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
                   <div className="absolute bottom-4 left-4 right-4 text-white text-sm font-serif italic">
@@ -347,10 +355,12 @@ export default function ClergyDetailPage({ params }: PageProps) {
                       >
                         {/* Circular Portrait Photo */}
                         <div className="relative w-36 h-36 aspect-square mb-4 overflow-hidden rounded-full border border-[#D6A64A]/30 bg-gradient-to-b from-[#f8f3eb] to-[#e7dac7] flex items-end justify-center">
-                          <img
+                          <Image
                             src={photoUrl}
                             alt={item.name}
-                            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                            fill
+                            sizes="144px"
+                            className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
                           />
                         </div>
 

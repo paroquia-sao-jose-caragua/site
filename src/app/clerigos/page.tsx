@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight, Sparkles } from "lucide-react";
 import { useClergy } from "@/lib/api/clergy/use-clergy";
@@ -127,11 +128,13 @@ export default function ClerigosPage() {
                           className="group w-full bg-[#fbf5eb] border border-[#D6A64A]/40 hover:border-[#B8872E] rounded-3xl p-6 md:p-8 flex flex-col sm:flex-row items-center sm:items-stretch justify-between gap-6 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all cursor-pointer text-left"
                         >
                           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 flex-1">
-                            <div className="w-44 h-44 shrink-0 rounded-2xl overflow-hidden bg-[#f3ece0] border border-[#D6A64A]/30">
-                              <img
+                            <div className="relative w-44 h-44 shrink-0 rounded-2xl overflow-hidden bg-[#f3ece0] border border-[#D6A64A]/30">
+                              <Image
                                 src={getClergyPhotoUrl(member)}
                                 alt={member.name}
-                                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                                fill
+                                sizes="176px"
+                                className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
                               />
                             </div>
 
@@ -228,11 +231,13 @@ export default function ClerigosPage() {
                           className="group w-full bg-[#fbf5eb] border border-[#D6A64A]/40 hover:border-[#B8872E] rounded-3xl p-6 md:p-8 flex flex-col sm:flex-row items-center sm:items-stretch justify-between gap-6 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all cursor-pointer text-left"
                         >
                           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 flex-1">
-                            <div className="w-44 h-44 shrink-0 rounded-2xl overflow-hidden bg-[#f3ece0] border border-[#D6A64A]/30">
-                              <img
+                            <div className="relative w-44 h-44 shrink-0 rounded-2xl overflow-hidden bg-[#f3ece0] border border-[#D6A64A]/30">
+                              <Image
                                 src={getClergyPhotoUrl(member)}
                                 alt={member.name}
-                                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                                fill
+                                sizes="176px"
+                                className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
                               />
                             </div>
 
@@ -329,11 +334,13 @@ export default function ClerigosPage() {
                           className="group w-full bg-[#fbf5eb] border border-[#D6A64A]/40 hover:border-[#B8872E] rounded-3xl p-6 md:p-8 flex flex-col sm:flex-row items-center sm:items-stretch justify-between gap-6 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all cursor-pointer text-left"
                         >
                           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 flex-1">
-                            <div className="w-44 h-44 shrink-0 rounded-2xl overflow-hidden bg-[#f3ece0] border border-[#D6A64A]/30">
-                              <img
+                            <div className="relative w-44 h-44 shrink-0 rounded-2xl overflow-hidden bg-[#f3ece0] border border-[#D6A64A]/30">
+                              <Image
                                 src={getClergyPhotoUrl(member)}
                                 alt={member.name}
-                                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                                fill
+                                sizes="176px"
+                                className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
                               />
                             </div>
 
@@ -432,11 +439,13 @@ export default function ClerigosPage() {
                           className="group bg-[#fbf5eb] border border-[#D6A64A]/40 hover:border-[#B8872E] rounded-3xl p-6 flex flex-col justify-between shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all cursor-pointer text-left"
                         >
                           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5">
-                            <div className="w-28 h-28 shrink-0 rounded-2xl overflow-hidden border border-[#D6A64A]/30 bg-[#f3ece0]">
-                              <img
+                            <div className="relative w-28 h-28 shrink-0 rounded-2xl overflow-hidden border border-[#D6A64A]/30 bg-[#f3ece0]">
+                              <Image
                                 src={photoUrl}
                                 alt={member.name}
-                                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                                fill
+                                sizes="112px"
+                                className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
                               />
                             </div>
 
