@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { Playfair_Display } from "next/font/google";
 import { useQuery } from "@tanstack/react-query";
@@ -30,6 +30,50 @@ const getImageUrl = (id?: string | null) => {
   }
   return `${apiBaseUrl}/attachments/${id}`;
 };
+
+interface SlideImageProps {
+  desktopSrc: string;
+  tabletSrc: string;
+  mobileSrc: string;
+  alt: string;
+}
+
+/**
+ * Imagem do slide com art direction: cada faixa de tela usa uma arte diferente.
+ * `getImageProps` devolve o `srcSet` otimizado (/_next/image) sem renderizar nada,
+ * então montamos o <picture> à mão. O pai precisa ter `position: relative/absolute`.
+ */
+function SlideImage({
+  desktopSrc,
+  tabletSrc,
+  mobileSrc,
+  alt,
+}: SlideImageProps) {
+  const common = {
+    alt,
+    fill: true,
+    priority: true,
+    sizes: "100vw",
+    className: "object-cover object-center",
+  };
+
+  const { props: imgProps } = getImageProps({ ...common, src: desktopSrc });
+  const {
+    props: { srcSet: tabletSrcSet },
+  } = getImageProps({ ...common, src: tabletSrc });
+  const {
+    props: { srcSet: mobileSrcSet },
+  } = getImageProps({ ...common, src: mobileSrc });
+
+  return (
+    <picture className="block w-full h-full">
+      <source media="(max-width: 640px)" srcSet={mobileSrcSet} />
+      <source media="(max-width: 1024px)" srcSet={tabletSrcSet} />
+      {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- props otimizadas (com alt) vêm de getImageProps */}
+      <img {...imgProps} />
+    </picture>
+  );
+}
 
 export function AnnouncementsHero() {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -70,22 +114,6 @@ export function AnnouncementsHero() {
 
   const announcements: Announcement[] =
     data?.announcements ?? cachedAnnouncements ?? [];
-
-  // Preload banner images in browser cache
-  useEffect(() => {
-    if (announcements.length === 0) return;
-    announcements.forEach((item) => {
-      [item.coverDesktopId, item.coverTabletId, item.coverMobileId].forEach(
-        (id) => {
-          const url = getImageUrl(id);
-          if (url) {
-            const img = new window.Image();
-            img.src = url;
-          }
-        },
-      );
-    });
-  }, [announcements]);
 
   // Mantém o banner de fallback por 5s após os banners reais serem carregados e faz transição suave
   useEffect(() => {
@@ -154,32 +182,20 @@ export function AnnouncementsHero() {
                 aria-label="Acessar destaque"
                 className="block w-full h-full"
               >
-                <picture className="block w-full h-full">
-                  <source media="(max-width: 640px)" srcSet={mobileSrc} />
-                  <source media="(max-width: 1024px)" srcSet={tabletSrc} />
-                  <img
-                    src={desktopSrc}
-                    alt={slide.title || "Destaque"}
-                    width={1920}
-                    height={632}
-                    fetchPriority="high"
-                    className="w-full h-full object-cover object-center"
-                  />
-                </picture>
+                <SlideImage
+                  desktopSrc={desktopSrc}
+                  tabletSrc={tabletSrc}
+                  mobileSrc={mobileSrc}
+                  alt={slide.title || "Destaque"}
+                />
               </Link>
             ) : (
-              <picture className="block w-full h-full">
-                <source media="(max-width: 640px)" srcSet={mobileSrc} />
-                <source media="(max-width: 1024px)" srcSet={tabletSrc} />
-                <img
-                  src={desktopSrc}
-                  alt={slide.title || "Destaque"}
-                  width={1920}
-                  height={632}
-                  fetchPriority="high"
-                  className="w-full h-full object-cover object-center"
-                />
-              </picture>
+              <SlideImage
+                desktopSrc={desktopSrc}
+                tabletSrc={tabletSrc}
+                mobileSrc={mobileSrc}
+                alt={slide.title || "Destaque"}
+              />
             )}
           </div>
 

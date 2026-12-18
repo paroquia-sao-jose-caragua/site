@@ -80,7 +80,12 @@ export default function MuralDeAvisosPage() {
                   <div className="flex flex-col sm:flex-row">
                     <div className="relative w-full sm:w-72 md:w-80 aspect-video sm:aspect-auto sm:min-h-[200px] shrink-0 overflow-hidden bg-[#ebe2d3]">
                       <div className="absolute inset-0">
-                        <NoticeImage notice={notice} shape="wide" alt="" />
+                        <NoticeImage
+                          notice={notice}
+                          shape="wide"
+                          alt=""
+                          sizes="(min-width: 768px) 320px, (min-width: 640px) 288px, 100vw"
+                        />
                       </div>
                     </div>
 
