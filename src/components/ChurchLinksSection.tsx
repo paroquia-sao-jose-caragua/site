@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 
 const CHURCH_LINKS = [
@@ -70,10 +71,12 @@ export function ChurchLinksSection() {
               <div
                 className={`h-32 sm:h-36 w-full flex items-center justify-center p-6 ${item.logoBgClass}`}
               >
-                <img
+                <Image
                   src={item.logoSrc}
                   alt={item.logoAlt}
-                  className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300"
+                  className="w-auto h-auto max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300"
+                  width={320}
+                  height={200}
                 />
               </div>
 

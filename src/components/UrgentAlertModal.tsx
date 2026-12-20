@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { X, ExternalLink, AlertTriangle, Info, Sparkles } from "lucide-react";
 import { apiBaseUrl } from "@/lib/api/utils/api";
@@ -107,10 +108,13 @@ export function UrgentAlertModal({ alert, isOpen, onClose }: UrgentAlertModalPro
           {/* Cartaz / Arte / Flyer se houver */}
           {imageUrl && (
             <div className="w-full rounded-xl overflow-hidden border border-[#d8cbb8] shadow-md bg-stone-100">
-              <img
+              <Image
                 src={imageUrl}
                 alt={alert.modalTitle || "Cartaz de divulgação"}
                 className="w-full h-auto block"
+                width={1200}
+                height={1600}
+                sizes="(min-width: 640px) 610px, 100vw"
               />
             </div>
           )}

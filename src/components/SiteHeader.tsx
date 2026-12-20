@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
 import {
   ChevronDown,
@@ -182,10 +183,13 @@ export function SiteHeader() {
             className={'max-w-324 mx-auto px-4 sm:px-6 flex items-center justify-between transition-all duration-300 ease-in-out h-14 min-[950px]:h-[72px]'}
           >
             <Link href="/" className="flex items-center gap-3 shrink-0">
-              <img
+              <Image
                 src="/logo-mark.png"
                 alt="Paróquia São José"
                 className={'w-auto transition-all duration-300 ease-in-out object-contain h-10 min-[950px]:h-14'}
+                width={183}
+                height={56}
+                priority
               />
             </Link>
 
@@ -252,16 +256,18 @@ export function SiteHeader() {
                                 }`}
                               >
                                 <div
-                                  className={`size-11 rounded-lg overflow-hidden shrink-0 border transition-all ${
+                                  className={`relative size-11 rounded-lg overflow-hidden shrink-0 border transition-all ${
                                     isActiveCommunity
                                       ? "border-[#B8872E]/60 ring-1 ring-[#B8872E]/40"
                                       : "border-[#D6A64A]/30 group-hover/item:border-[#B8872E]/50"
                                   }`}
                                 >
-                                  <img
+                                  <Image
                                     src={coverUrl}
                                     alt={comm.name}
-                                    className="w-full h-full object-cover group-hover/item:scale-105 transition-transform duration-300"
+                                    className="object-cover group-hover/item:scale-105 transition-transform duration-300"
+                                    fill
+                                    sizes="44px"
                                   />
                                 </div>
                                 <div className="flex flex-col min-w-0">
@@ -358,16 +364,18 @@ export function SiteHeader() {
                                   }`}
                                 >
                                   <div
-                                    className={`size-11 rounded-lg overflow-hidden shrink-0 border transition-all bg-[#f0e6d6] ${
+                                    className={`relative size-11 rounded-lg overflow-hidden shrink-0 border transition-all bg-[#f0e6d6] ${
                                       isActiveClergy
                                         ? "border-[#B8872E]/60 ring-1 ring-[#B8872E]/40"
                                         : "border-[#D6A64A]/30 group-hover/item:border-[#B8872E]/50"
                                     }`}
                                   >
-                                    <img
+                                    <Image
                                       src={photoUrl}
                                       alt={item.name}
-                                      className="w-full h-full object-cover object-top group-hover/item:scale-105 transition-transform duration-300"
+                                      className="object-cover object-top group-hover/item:scale-105 transition-transform duration-300"
+                                      fill
+                                      sizes="44px"
                                     />
                                   </div>
                                   <div className="flex flex-col min-w-0">
