@@ -133,9 +133,9 @@ export function AdventJourneyPage() {
             Ao longo das quatro semanas do Advento, somos convidados a intensificar nossa oração e renovar a esperança na vinda de Cristo.
           </p>
 
-          <div className="mt-5 relative w-full aspect-[16/10] sm:aspect-[16/7] md:aspect-[16/6.2] overflow-hidden rounded-3xl border border-[#D6A64A]/35 shadow-sm bg-[#f3ece0]">
+          <div className="mt-5 relative w-full aspect-[16/10] sm:aspect-[16/7] md:aspect-[1230/475] overflow-hidden rounded-3xl border border-[#D6A64A]/35 shadow-sm bg-[#f3ece0]">
             <Image
-              src="/destaques/advento/presepio-realista-desktop.png"
+              src="/destaques/advento/presepio-realista-desktop.jpg"
               alt="Presépio tradicional com Maria, José, a manjedoura vazia aguardando o Menino Jesus e a estrela brilhando ao fundo"
               fill
               priority

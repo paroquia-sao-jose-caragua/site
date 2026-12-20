@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { HIGHLIGHTS_SLIDES } from "./highlightsData";
+import { getActiveHighlightsSlides } from "./highlightsData";
 import { SlideRenderer } from "./SlideRenderer";
 import type { HighlightSlideConfig } from "./types";
 
@@ -13,8 +13,17 @@ interface HighlightsCarouselProps {
 }
 
 export function HighlightsCarousel({
-  slides = HIGHLIGHTS_SLIDES,
+  slides: propSlides,
 }: HighlightsCarouselProps) {
+  const [slides, setSlides] = useState<HighlightSlideConfig[]>(
+    () => propSlides ?? getActiveHighlightsSlides()
+  );
+
+  useEffect(() => {
+    if (!propSlides) {
+      setSlides(getActiveHighlightsSlides());
+    }
+  }, [propSlides]);
   const totalSlides = slides.length;
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<"next" | "prev">("next");
