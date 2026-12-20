@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { communities, type Community } from "../data/agendaData";
 
@@ -106,11 +107,12 @@ export function CommunitiesSection() {
                   "
                 />
 
-                <img
+                <Image
                   src={c.coverUrl}
                   alt={c.name}
+                  fill
+                  sizes="(min-width: 768px) 160px, 128px"
                   className="
-                    size-full
                     rounded-full
                     object-cover
                     p-1

@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight, Sparkles } from "lucide-react";
 import { CrossIcon } from "./icons/CrossIcon";
@@ -121,10 +122,12 @@ export function CleroSection({ className }: CleroSectionProps = {}) {
                 >
                   {/* Left Photo (sem borda aninhada) */}
                   <div className="w-full h-64 sm:h-72 md:h-auto md:w-80 lg:w-96 shrink-0 relative bg-[#f3ece0] overflow-hidden flex items-start justify-center">
-                    <img
+                    <Image
                       src={mainMember.img}
                       alt={mainMember.name}
-                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                      fill
+                      sizes="(min-width: 1024px) 384px, (min-width: 768px) 320px, 100vw"
+                      className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
                     />
                     <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#18351E] border border-[#D6A64A]/40 text-[#D6A64A] text-sm font-semibold tracking-wider uppercase shadow-md">
                       <span>✦ {mainMember.role.toUpperCase()}</span>
@@ -196,10 +199,12 @@ export function CleroSection({ className }: CleroSectionProps = {}) {
                     >
                       {/* Circular Portrait Photo */}
                       <div className="relative w-36 h-36 aspect-square mb-4 overflow-hidden rounded-full border border-[#D6A64A]/30 bg-gradient-to-b from-[#f8f3eb] to-[#e7dac7] flex items-end justify-center">
-                        <img
+                        <Image
                           src={person.img}
                           alt={person.name}
-                          className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                          fill
+                          sizes="144px"
+                          className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
                         />
                       </div>
 

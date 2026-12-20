@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { generatePixPayload } from "@/utils/pix";
+import Image from "next/image";
 import Link from "next/link";
 import { useDonations } from "@/lib/api/donations/use-donations";
 
@@ -314,11 +315,13 @@ export default function ContributePage() {
           {/* Project photo + text (Horizontal Featured Card) */}
           <section className="bg-[#fbf5eb] border border-[#D6A64A]/40 rounded-3xl overflow-hidden shadow-sm p-6 lg:p-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-5 aspect-16/10 rounded-2xl overflow-hidden shadow-xs border border-[#D6A64A]/30">
-                <img
+              <div className="relative lg:col-span-5 aspect-16/10 rounded-2xl overflow-hidden shadow-xs border border-[#D6A64A]/30">
+                <Image
                   src="/MacBookPro1412/9501870a6d2e000e824b7f82399914486cb30cfd.png"
                   alt="Centro Pastoral da Paróquia São José"
-                  className="w-full h-full object-cover"
+                  fill
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="object-cover"
                 />
               </div>
               <div className="lg:col-span-7 flex flex-col justify-center">

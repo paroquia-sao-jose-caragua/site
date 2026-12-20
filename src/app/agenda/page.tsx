@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Suspense, useMemo, useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -293,10 +294,12 @@ function EventCard({ event }: EventCardProps) {
 
             {/* Community Avatar / Cover (oculto quando houver endereço customizado) */}
             {!hasCustomLocation && img && (
-              <img
+              <Image
                 src={img}
                 alt={communityName || ""}
                 className="size-10 rounded-full object-cover ring-2 ring-[#D6A64A]/50 shrink-0"
+                width={40}
+                height={40}
               />
             )}
           </div>

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Image from "next/image";
 import {
   X,
   MapPin,
@@ -208,11 +209,12 @@ export function CommunityModal({ community, onClose }: CommunityModalProps) {
               "
             />
 
-            <img
+            <Image
               src={imageSrc}
               alt={community.name}
+              fill
+              sizes="128px"
               className="
-                size-full
                 rounded-full
                 object-cover
                 p-1

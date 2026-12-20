@@ -13,6 +13,7 @@ import {
   Quote,
   Sparkles,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { getDailyLiturgy } from "@/lib/api/liturgy/getDaily";
 import { formatLiturgyText } from "@/utils/formatLiturgyText";
@@ -55,11 +56,13 @@ function VaticanNewsReflectionCard() {
       className="group flex items-center justify-between gap-4 bg-[#fbf5eb] border border-[#D6A64A]/40 hover:border-[#B8872E] rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-md transition-all no-underline"
     >
       <div className="flex items-center gap-3.5 min-w-0">
-        <div className="size-14 rounded-xl overflow-hidden shrink-0 border border-[#D6A64A]/30">
-          <img
+        <div className="relative size-14 rounded-xl overflow-hidden shrink-0 border border-[#D6A64A]/30">
+          <Image
             src="/vatican-news-logoicon.png"
             alt="Vatican News"
-            className="w-full h-full object-cover"
+            fill
+            sizes="56px"
+            className="object-cover"
           />
         </div>
 
@@ -380,11 +383,14 @@ export default function LiturgiaPage() {
             {/* Hero Card */}
             <div className="relative rounded-2xl overflow-hidden w-full aspect-[16/10.15] border border-[#D6A64A]/40 shadow-md bg-[#f3ece0]">
               {LITURGY_IMAGES.map((src, index) => (
-                <img
+                <Image
                   key={src}
                   src={src}
                   alt="Liturgia Diária"
-                  className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1500 ease-in-out ${
+                  fill
+                  sizes="(min-width: 1024px) 420px, 100vw"
+                  priority={index === 0}
+                  className={`object-cover object-center transition-opacity duration-1500 ease-in-out ${
                     index === currentImageIndex ? "opacity-100" : "opacity-0"
                   }`}
                 />

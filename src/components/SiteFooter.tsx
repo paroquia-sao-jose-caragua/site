@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Download, MonitorIcon, PhoneIcon } from "lucide-react";
 import svgPaths from "../../public/Desktop5/svg-45x3npa3b6";
 import Link from "next/link";
@@ -65,7 +66,7 @@ export function SiteFooter() {
           </div>
 
           <Link href="/" className="flex items-center gap-3 shrink-0">
-            <img src="/logo-footer.png" alt="" height={241.5} width={245.5} />
+            <Image src="/logo-footer.png" alt="" width={246} height={261} />
           </Link>
         </div>
 

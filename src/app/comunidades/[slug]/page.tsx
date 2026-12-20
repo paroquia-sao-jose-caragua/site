@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { use, useState, useEffect } from "react";
 import Link from "next/link";
 import {
@@ -262,10 +263,13 @@ export default function CommunityDetailPage({ params }: PageProps) {
             {/* Right Church Photo */}
             <div className="lg:col-span-6">
               <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-[#D6A64A]/40 shadow-xl bg-[#f3ece0]">
-                <img
+                <Image
                   src={community.coverUrl || "/pastoral-center.png"}
                   alt={community.name}
-                  className="w-full h-full object-cover"
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
               </div>
@@ -324,10 +328,12 @@ export default function CommunityDetailPage({ params }: PageProps) {
               {community.patronName && (
                 <div className="p-5 rounded-2xl bg-[#fbf5eb] border border-[#D6A64A]/30 flex items-center gap-4">
                   <div className="relative size-16 rounded-full overflow-hidden border-2 border-[#D6A64A] shrink-0 bg-[#efe4d4] flex items-end justify-center">
-                    <img
+                    <Image
                       src={community.patronPhotoUrl || "/clergies/paroco.png"}
                       alt={community.patronName}
-                      className="w-full h-full object-cover object-top"
+                      fill
+                      sizes="64px"
+                      className="object-cover object-top"
                     />
                   </div>
                   <div>
@@ -606,11 +612,15 @@ export default function CommunityDetailPage({ params }: PageProps) {
                     onClick={() => setLightboxIndex(idx)}
                     className="group relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#D6A64A]/30 bg-[#fbf5eb] shadow-xs cursor-pointer text-left focus:outline-hidden focus:ring-2 focus:ring-[#B8872E] transition-all hover:scale-[1.02]"
                   >
-                    <img
-                      src={item.photoUrl || (item.photoId ? `${process.env.NEXT_PUBLIC_BASE_API_URL}/attachments/${item.photoId}` : "")}
-                      alt={item.caption || community.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
+                    {(item.photoUrl || item.photoId) && (
+                      <Image
+                        src={item.photoUrl || `${process.env.NEXT_PUBLIC_BASE_API_URL}/attachments/${item.photoId}`}
+                        alt={item.caption || community.name}
+                        fill
+                        sizes="(min-width: 1024px) 20vw, (min-width: 768px) 25vw, (min-width: 640px) 33vw, 50vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    )}
                     {item.caption && (
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-3 flex items-end">
                         <span className="text-white text-[11px] font-serif line-clamp-2">
@@ -671,16 +681,19 @@ export default function CommunityDetailPage({ params }: PageProps) {
                   </button>
                 )}
 
-                <img
-                  src={
-                    photos[lightboxIndex].photoUrl ||
-                    (photos[lightboxIndex].photoId
-                      ? `${process.env.NEXT_PUBLIC_BASE_API_URL}/attachments/${photos[lightboxIndex].photoId}`
-                      : "")
-                  }
-                  alt={photos[lightboxIndex].caption || `Foto ${lightboxIndex + 1}`}
-                  className="max-h-[72vh] max-w-full object-contain rounded-2xl shadow-2xl transition-all duration-200"
-                />
+                {(photos[lightboxIndex].photoUrl || photos[lightboxIndex].photoId) && (
+                  <Image
+                    src={
+                      photos[lightboxIndex].photoUrl ||
+                      `${process.env.NEXT_PUBLIC_BASE_API_URL}/attachments/${photos[lightboxIndex].photoId}`
+                    }
+                    alt={photos[lightboxIndex].caption || `Foto ${lightboxIndex + 1}`}
+                    width={1600}
+                    height={1200}
+                    sizes="100vw"
+                    className="w-auto h-auto max-h-[72vh] max-w-full object-contain rounded-2xl shadow-2xl transition-all duration-200"
+                  />
+                )}
 
                 {photos.length > 1 && (
                   <button
@@ -784,10 +797,12 @@ export default function CommunityDetailPage({ params }: PageProps) {
                       <div>
                         {/* Capa com Badge */}
                         <div className="h-40 w-full overflow-hidden rounded-2xl bg-[#f3ece0] mb-3.5 relative">
-                          <img
+                          <Image
                             src={coverUrl}
                             alt={other.name}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            fill
+                            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                            className="object-cover group-hover:scale-105 transition-transform duration-500"
                           />
                           <div className="absolute top-2.5 left-2.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#18351E]/90 backdrop-blur-xs border border-[#D6A64A]/40 text-[#D6A64A] text-[10px] font-semibold tracking-wider uppercase shadow-xs">
                             <span>{isMatriz ? "✦ Matriz" : "✦ Capela"}</span>

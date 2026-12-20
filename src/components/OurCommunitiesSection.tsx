@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { ChevronRight, Church, MapPin, Calendar, Sparkles } from "lucide-react";
 import Link from "next/link";
@@ -80,10 +81,12 @@ export function OurCommunitiesSection() {
               >
                 {/* Image Container with Badge */}
                 <div className="relative h-64 md:h-72 w-full overflow-hidden bg-[#f3ece0]">
-                  <img
+                  <Image
                     src={getImageUrl(matriz.coverUrl, matriz.coverId)}
                     alt={matriz.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    fill
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#18351E] border border-[#D6A64A]/40 text-[#D6A64A] text-sm font-semibold tracking-wider uppercase shadow-md">
                     <span>✦ COMUNIDADE MATRIZ</span>
@@ -160,10 +163,12 @@ export function OurCommunitiesSection() {
                     <div>
                       {/* Rectangular Image */}
                       <div className="h-36 w-full overflow-hidden rounded-xl bg-[#f3ece0] mb-3 relative">
-                        <img
+                        <Image
                           src={imageSrc}
                           alt={item.name}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          fill
+                          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                          className="object-cover group-hover:scale-105 transition-transform duration-500"
                         />
                       </div>
 

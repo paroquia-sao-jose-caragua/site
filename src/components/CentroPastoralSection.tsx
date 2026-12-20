@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { BotanicalDivider } from "./icons/BotanicalDivider";
 
@@ -211,16 +212,12 @@ export function CentroPastoralSection() {
                 aspect-[4/3]
               "
             >
-              <img
+              <Image
                 src="/Desktop5/9501870a6d2e000e824b7f82399914486cb30cfd.png"
                 alt="Centro Pastoral da Paróquia São José"
-                className="
-                  absolute
-                  inset-0
-                  w-full
-                  h-full
-                  object-cover
-                "
+                fill
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                className="object-cover"
               />
 
               {/* overlay */}

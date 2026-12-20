@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
@@ -110,10 +111,14 @@ export default function NoticeDetailPage() {
 
                 {imageUrl && (
                   <div className="w-full rounded-2xl overflow-hidden bg-stone-100">
-                    <img
+                    <Image
                       src={imageUrl}
                       alt={notice.title}
                       className="w-full h-auto block"
+                      width={1200}
+                      height={1600}
+                      priority
+                      sizes="(min-width: 768px) 720px, 100vw"
                     />
                   </div>
                 )}
