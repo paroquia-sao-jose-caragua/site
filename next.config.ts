@@ -8,16 +8,30 @@ const apiUrl = process.env.NEXT_PUBLIC_BASE_API_URL
 
 const nextConfig: NextConfig = {
 	images: {
-		remotePatterns: apiUrl
-			? [
-					{
-						protocol: apiUrl.protocol === "http:" ? "http" : "https",
-						hostname: apiUrl.hostname,
-						port: apiUrl.port,
-						pathname: "/attachments/**",
-					},
-				]
-			: [],
+		remotePatterns: [
+			{
+				protocol: "https",
+				hostname: "cdn.paroquiasaojosecaraguatatuba.org.br",
+				pathname: "/**",
+			},
+			{
+				protocol: "https",
+				hostname: "cdn.paroquiasaojosecaragua.org.br",
+				pathname: "/**",
+			},
+			...(apiUrl
+				? [
+						{
+							protocol: (apiUrl.protocol === "http:" ? "http" : "https") as
+								| "http"
+								| "https",
+							hostname: apiUrl.hostname,
+							port: apiUrl.port,
+							pathname: "/attachments/**",
+						},
+					]
+				: []),
+		],
 	},
 };
 
